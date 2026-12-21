@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MR. AAPKAA — Official Student & Admin Portal</title>
+  <link rel="canonical" href="https://mraapkaa.github.io/mrappka/#youtube-hub" />
+  <style>
+    :root {
+      --bg: #070b18;
+      --surface: #0e162b;
+      --surface-2: #15213d;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #18d2ff;
+      --pink: #ff2e93;
+      --gold: #f5b82e;
+      --ok: #22c55e;
+      --border: rgba(24, 210, 255, 0.24);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .container { width: min(1240px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 120;
+      background: rgba(7, 11, 24, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; min-height: 70px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink); font-weight: 900; white-space: nowrap;
+    }
+    .brand img {
+      width: 42px; height: 42px; border-radius: 11px; object-fit: cover;
+      border: 1.5px solid var(--gold); background: #fff;
+    }
+    .brand-fallback {
+      width: 42px; height: 42px; border-radius: 11px; display: none; place-items: center;
+      background: linear-gradient(135deg, var(--gold), var(--pink)); color: #070b18; font-weight: 900;
+    }
+    nav { display: flex; align-items: center; gap: 14px; overflow-x: auto; scrollbar-width: none; }
+    nav::-webkit-scrollbar { display: none; }
+    nav a { text-decoration: none; color: #cbd5e1; font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
+    nav a:hover { color: var(--cyan); }
+    .nav-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 11px; border: 1px solid var(--border);
+      font-weight: 700; font-size: 0.85rem; cursor: pointer; text-decoration: none;
+      transition: transform 0.14s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-neon { background: linear-gradient(135deg, var(--cyan), var(--pink)); color: #070b18; border: none; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #f97316); color: #070b18; border: none; }
+    .btn-ghost { background: var(--surface-2); color: var(--ink); }
+    .btn-ok { background: rgba(34, 197, 94, 0.18); color: #86efac; border-color: rgba(34, 197, 94, 0.45); }
+    .btn-sm { padding: 7px 11px; font-size: 0.8rem; }
+
+    .updates-bar {
+      background: linear-gradient(90deg, rgba(24, 210, 255, 0.14), rgba(255, 46, 147, 0.14));
+      border-bottom: 1px solid var(--border); padding: 9px 0; font-size: 0.88rem;
+    }
+    .updates-inner { display: flex; gap: 10px; align-items: center; overflow-x: auto; white-space: nowrap; }
+    .badge-live { background: var(--pink); color: #fff; font-weight: 800; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; }
+
+    section { padding: 34px 0; }
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 16px; }
+    .sec-head h2 { font-size: 1.48rem; }
+    .sec-head p { color: var(--muted); font-size: 0.9rem; }
+
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; }
+    .hero-banner {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255, 46, 147, 0.25), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(24, 210, 255, 0.24), transparent 50%),
+        linear-gradient(135deg, #0b132b, #172554);
+      border: 1px solid var(--border); border-radius: 22px; padding: 32px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .hero-banner h1 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.15; }
+    .hero-banner h1 span { background: linear-gradient(90deg, var(--gold), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-side {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 20px; display: grid; gap: 12px; align-content: start;
+    }
+    .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-box { background: var(--surface-2); border-radius: 12px; padding: 12px; text-align: center; }
+    .stat-box strong { display: block; color: var(--cyan); font-size: 1.1rem; }
+    .stat-box span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Admin Panel (Hidden unless Admin Logged In) */
+    .admin-panel {
+      display: none; background: var(--surface); border: 1.5px solid var(--gold);
+      border-radius: 20px; padding: 22px; box-shadow: var(--shadow);
+    }
+    .admin-panel.open { display: block; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0 16px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); font: inherit;
+    }
+    label.field-label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+
+    /* Courses */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .course-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .course-thumb {
+      height: 110px; padding: 16px; color: #fff; font-weight: 900; font-size: 1.08rem;
+      display: flex; align-items: flex-end;
+      background: linear-gradient(135deg, #0369a1, #2563eb);
+    }
+    .course-card:nth-child(2) .course-thumb { background: linear-gradient(135deg, #0f766e, #0891b2); }
+    .course-card:nth-child(3) .course-thumb { background: linear-gradient(135deg, #9d174d, #4f46e5); }
+    .course-body { padding: 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .meta { font-size: 0.83rem; color: var(--muted); }
+    .price-values { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+    .price { font-size: 1.25rem; font-weight: 900; color: var(--gold); }
+    .strike { text-decoration: line-through; color: var(--muted); font-size: 0.88rem; }
+    .off {
+      background: rgba(255, 46, 147, 0.18); color: #ff79b8; border: 1px solid rgba(255, 46, 147, 0.45);
+      font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+    /* YouTube Player */
+    .yt-grid { display: grid; grid-template-columns: 1.45fr 0.55fr; gap: 18px; }
+    .player-frame-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      background: #000; border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+    }
+    .player-frame-wrap iframe { width: 100%; height: 100%; border: 0; }
+    .box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .lesson-item {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; padding: 12px; border-radius: 12px; background: var(--surface-2); margin-top: 10px;
+    }
+    .playlist-btn {
+      width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+      cursor: pointer; font: inherit; margin-bottom: 8px;
+    }
+    .playlist-btn.active { border-color: var(--cyan); background: rgba(24, 210, 255, 0.14); }
+
+    /* Help Desk & Chat */
+    .help-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .chat-log {
+      max-height: 240px; overflow-y: auto; display: grid; gap: 8px;
+      background: var(--surface-2); border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
+    .chat-msg { padding: 8px 11px; border-radius: 10px; font-size: 0.86rem; background: rgba(24, 210, 255, 0.12); border: 1px solid rgba(24, 210, 255, 0.25); }
+    .chat-msg.admin-reply { background: rgba(245, 184, 46, 0.14); border-color: rgba(245, 184, 46, 0.35); }
+
+    /* Payments */
+    .pay-methods { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 10px 0; }
+    .pay-chip {
+      padding: 10px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--ink); font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; text-align: center;
+    }
+    .pay-chip.selected { border-color: var(--cyan); background: rgba(24, 210, 255, 0.16); color: var(--cyan); }
+    .qr-box { background: #fff; color: #0f172a; border-radius: 12px; padding: 14px; text-align: center; display: grid; gap: 6px; }
+
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); display: none; place-items: center; z-index: 250; padding: 16px; }
+    .modal-backdrop.open { display: grid; }
+    .modal { width: min(540px, 100%); background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); display: grid; gap: 12px; max-height: 92vh; overflow-y: auto; }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn { flex: 1; padding: 9px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: linear-gradient(135deg, var(--cyan), var(--pink)); color: #070b18; border: none; }
+
+    .invoice-box { background: #fff; color: #0f172a; border-radius: 14px; padding: 18px; font-size: 0.9rem; }
+    .invoice-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed #cbd5e1; }
+    .preview-frame { width: 100%; height: 65vh; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 9px; border-bottom: 1px solid var(--border); text-align: left; }
+
+    footer { background: #050812; border-top: 1px solid var(--border); padding: 30px 0; margin-top: 32px; text-align: center; color: var(--muted); font-size: 0.86rem; }
+
+    @media print {
+      header, .updates-bar, .admin-panel, section, footer, .modal-backdrop:not(#invoiceModal) { display: none !important; }
+      body { background: #fff; }
+      #invoiceModal.open { position: static; background: #fff; display: block; padding: 0; }
+      #invoiceModal .modal { border: none; box-shadow: none; max-height: none; }
+      .print-actions { display: none !important; }
+    }
+    @media (max-width: 920px) { .hero-grid, .yt-grid, .help-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#">
+        <img src="logo.png" alt="MR. AAPKAA Logo" onerror="this.style.display='none';document.getElementById('navFb').style.display='grid';" />
+        <span class="brand-fallback" id="navFb">MA</span>
+        <span>MR. AAPKAA</span>
+      </a>
+      <nav>
+        <a href="#courses">Courses</a>
+        <a href="#youtube-hub">YouTube</a>
+        <a href="#classroom">Dashboard</a>
+        <a href="#help-desk">Help & Chat</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm" id="studentAuthBtn" type="button">Student Login</button>
+        <button class="btn btn-gold btn-sm" id="adminLoginBtn" type="button">Admin Login</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="updates-bar">
+    <div class="container updates-inner">
+      <span class="badge-live">LIVE</span>
+      <span id="tickerText">MR. AAPKAA Official Portal — State & Central Exam Prep • WhatsApp Help: 8978655580</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-grid">
+        <div class="hero-banner">
+          <span style="color:var(--gold);font-weight:800;font-size:0.82rem;">MR. AAPKAA • STATE & CENTRAL EXAMS</span>
+          <h1><span>MR. AAPKAA</span> — Courses, Sample PDFs & Live Access</h1>
+          <p>Students login ayaka enroll & pay cheyachu; payment taruvatha Admin unlock chesthe videos mariyu sample PDFs open avutayi. Edit/upload access Admin ki matrame.</p>
+          <div class="card-actions">
+            <a class="btn btn-neon" href="#courses">Courses</a>
+            <a class="btn btn-ghost" href="#youtube-hub">YouTube Hub</a>
+            <a class="btn btn-ok" id="waHeroBtn" href="https://wa.me/918978655580" target="_blank" rel="noopener">WhatsApp Help</a>
+            <a class="btn btn-ghost" id="tgHeroBtn" href="https://t.me/mraapkaa" target="_blank" rel="noopener">Telegram</a>
+          </div>
+        </div>
+        <aside class="hero-side">
+          <strong>Channel & Help Desk</strong>
+          <div class="meta">Owner WhatsApp: <strong style="color:var(--ink);">8978655580</strong></div>
+          <div class="meta" id="tgDisplay">Telegram: @mraapkaa</div>
+          <div class="stat-row">
+            <div class="stat-box"><strong id="statCourses">0</strong><span>Courses</span></div>
+            <div class="stat-box"><strong id="statStudents">0</strong><span>Students</span></div>
+            <div class="stat-box"><strong id="statOrders">0</strong><span>Payments</span></div>
+            <div class="stat-box"><strong id="statUnlocked">0</strong><span>Unlocked</span></div>
+          </div>
+          <div class="card-actions" id="adminBackupBar" style="display:none;">
+            <button class="btn btn-ghost btn-sm" id="exportJsonBtn" type="button">Export JSON</button>
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+              Import JSON <input type="file" id="importJsonInput" accept=".json" hidden />
+            </label>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SEPARATE ADMIN CONTROL PANEL (ONLY FOR ADMIN LOGIN) -->
+    <section class="container">
+      <div class="admin-panel" id="adminPanel">
+        <div class="sec-head">
+          <div>
+            <h2>Admin Control Center (Owner Only)</h2>
+            <p>Course prices, sample PDFs, videos, UPI ID, Telegram, student access unlock, mariyu student chat replies ikkada nunde.</p>
+          </div>
+          <div class="card-actions" style="margin:0;">
+            <button class="btn btn-ghost btn-sm" id="changeAdminCredsBtn" type="button">Change Admin Login</button>
+            <button class="btn btn-ghost btn-sm" id="adminLogoutBtn" type="button">Admin Logout</button>
+          </div>
+        </div>
+
+        <h3>1. Edit Course, Price & Sample PDF</h3>
+        <div class="form-grid">
+          <input type="hidden" id="editCourseId" />
+          <div><label class="field-label">Course Title</label><input type="text" id="cTitle" placeholder="e.g. RRB NTPC GK Batch" /></div>
+          <div><label class="field-label">Exam Category</label><input type="text" id="cExam" placeholder="State & Central" /></div>
+          <div><label class="field-label">Offer Price</label><input type="text" id="cPrice" placeholder="e.g. ₹499" /></div>
+          <div><label class="field-label">MRP</label><input type="text" id="cMrp" placeholder="e.g. ₹999" /></div>
+          <div><label class="field-label">Discount</label><input type="text" id="cOff" placeholder="e.g. 50% OFF" /></div>
+          <div><label class="field-label">Course Video URL</label><input type="text" id="cVideoUrl" placeholder="https://youtu.be/..." /></div>
+          <div><label class="field-label">Sample PDF URL</label><input type="text" id="cSamplePdfUrl" placeholder="https://drive.google.com/..." /></div>
+          <div><label class="field-label">Upload Sample PDF (≤2MB saved in browser)</label><input type="file" id="cSamplePdfUpload" accept=".pdf,.png,.jpg,.jpeg,.webp,.txt" /></div>
+          <div><label class="field-label">Payment Gateway Link</label><input type="text" id="cPayLink" placeholder="Optional checkout URL" /></div>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-gold btn-sm" id="saveCourseBtn" type="button">Save Course</button>
+          <button class="btn btn-ghost btn-sm" id="clearCourseFormBtn" type="button">Clear</button>
+        </div>
+
+        <h3 style="margin-top:22px;">2. Help Line, UPI & Telegram Settings</h3>
+        <div class="form-grid">
+          <div><label class="field-label">WhatsApp Number</label><input type="text" id="waInput" placeholder="8978655580" /></div>
+          <div><label class="field-label">Telegram Link / Handle</label><input type="text" id="tgInput" placeholder="https://t.me/mraapkaa" /></div>
+          <div><label class="field-label">UPI ID (GPay / PhonePe / PayTM)</label><input type="text" id="upiInput" placeholder="mraapkaa@okaxis" /></div>
+          <div><label class="field-label">Payee / Academy Name</label><input type="text" id="orgInput" placeholder="MR. AAPKAA ACADEMY" /></div>
+        </div>
+        <button class="btn btn-ok btn-sm" id="saveSettingsBtn" type="button">Save Settings</button>
+
+        <h3 style="margin-top:22px;">3. Students, Payments & Access Control (Unlock / Lock)</h3>
+        <div class="table-wrap" id="adminAccessTable"></div>
+
+        <h3 style="margin-top:22px;">4. Student Messages (Admin Reply)</h3>
+        <div class="form-grid">
+          <div><label class="field-label">Reply Message</label><input type="text" id="adminReplyInput" placeholder="State / Central exam guidance..." /></div>
+        </div>
+        <button class="btn btn-neon btn-sm" id="sendAdminReplyBtn" type="button">Send Reply to Chat</button>
+      </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="container">
+      <div class="sec-head">
+        <div>
+          <h2>Courses & Batches</h2>
+          <p>Login ayyaka enroll & pay cheyandi; payment taruvatha Admin unlock chesthe course & sample PDF open avutayi.</p>
+        </div>
+      </div>
+      <div class="grid-3" id="coursesGrid"></div>
+    </section>
+
+    <!-- YouTube Hub (#youtube-hub matches requested URL) -->
+    <section id="youtube-hub" class="container">
+      <div class="sec-head">
+        <div>
+          <h2>MR. AAPKAA YouTube Hub</h2>
+          <p>Official channel videos & classes.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" id="ytChannelLink" href="https://youtube.com/@mraapkaa?si=hj8-dwH7NuGTK68q" target="_blank" rel="noopener">Open Channel</a>
+      </div>
+      <div class="yt-grid">
+        <div class="box">
+          <div class="player-frame-wrap">
+            <iframe id="ytFrame" src="https://www.youtube.com/embed?listType=search&list=mraapkaa" title="MR. AAPKAA YouTube Player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div style="margin-top:12px;"><strong id="ytActiveTitle">MR. AAPKAA Channel Feed</strong></div>
+        </div>
+        <div class="box">
+          <strong>Playlist</strong>
+          <div id="ytPlaylist" style="margin-top:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Dashboard / Classroom -->
+    <section id="classroom" class="container">
+      <div class="sec-head">
+        <div>
+          <h2>Student Dashboard</h2>
+          <p>Mee profile, enrolled courses, payment status, sample PDFs, mariyu unlocked videos.</p>
+        </div>
+      </div>
+      <div class="box" id="classroomBox"></div>
+    </section>
+
+    <!-- Help Line & Chat Box -->
+    <section id="help-desk" class="container">
+      <div class="sec-head">
+        <div>
+          <h2>Help Line & Exam Chat Box</h2>
+          <p>State & Central exams (RRB, SSC, Group-D, SI, Constable) gurinchi message cheyandi — WhatsApp / Telegram lo kuda connect avvachu.</p>
+        </div>
+      </div>
+      <div class="help-grid">
+        <div class="box">
+          <strong>Live Message Box (State & Central Prep)</strong>
+          <div class="chat-log" id="chatLog" style="margin-top:10px;"></div>
+          <div class="form-grid" style="margin:0 0 10px;">
+            <div>
+              <label class="field-label">Exam Type</label>
+              <select id="chatExamType">
+                <option value="State Exam">State Exam (TS/AP SI, Constable, Group)</option>
+                <option value="Central Exam">Central Exam (RRB NTPC, ALP, Group-D, SSC)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Your Message</label>
+              <input type="text" id="chatMsgInput" placeholder="e.g. NTPC batch & PDF details..." />
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-neon btn-sm" id="sendChatBtn" type="button">Send Message</button>
+            <a class="btn btn-ok btn-sm" id="waChatLink" href="https://wa.me/918978655580" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <a class="btn btn-ghost btn-sm" id="tgChatLink" href="https://t.me/mraapkaa" target="_blank" rel="noopener">Telegram</a>
+          </div>
+        </div>
+
+        <div class="box">
+          <strong>Channel Profile & Help Line</strong>
+          <p class="meta" style="margin-top:8px;">Owner / Help Line WhatsApp: <strong style="color:var(--ink);" id="helpWaText">8978655580</strong></p>
+          <p class="meta" style="margin-top:6px;">Payment chesina taruvatha invoice & UTR tho WhatsApp lo share cheyandi — Admin unlock chestaru.</p>
+          <div class="card-actions" style="margin-top:14px;">
+            <a class="btn btn-ok btn-sm" id="waProfileBtn" href="https://wa.me/918978655580" target="_blank" rel="noopener">WhatsApp 8978655580</a>
+            <a class="btn btn-ghost btn-sm" id="tgProfileBtn" href="https://t.me/mraapkaa" target="_blank" rel="noopener">Join Telegram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="yr"></span> MR. AAPKAA. Static GitHub Pages note: real-time cross-device sync, automatic UPI bank verification & server DB require a backend/gateway (Razorpay/Supabase/Firebase).</div>
+  </footer>
+
+  <!-- Student Auth Modal -->
+  <div class="modal-backdrop" id="studentAuthModal">
+    <div class="modal">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabStuLogin" type="button">Student Login</button>
+        <button class="tab-btn" id="tabStuRegister" type="button">New Student Register</button>
+      </div>
+      <div id="stuRegNameWrap" style="display:none;">
+        <label class="field-label">Full Name</label>
+        <input type="text" id="stuRegName" placeholder="Student peru" />
+      </div>
+      <div>
+        <label class="field-label">Email or Mobile</label>
+        <input type="text" id="stuAuthContact" placeholder="student@example.com or 9876543210" />
+      </div>
+      <div>
+        <label class="field-label">Password</label>
+        <input type="password" id="stuAuthPass" placeholder="Password" />
+      </div>
+      <div class="card-actions" style="justify-content:flex-end;">
+        <button class="btn btn-ghost btn-sm" id="closeStuAuthBtn" type="button">Cancel</button>
+        <button class="btn btn-neon btn-sm" id="submitStuAuthBtn" type="button">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Separate Admin Login Modal -->
+  <div class="modal-backdrop" id="adminAuthModal">
+    <div class="modal">
+      <h3>Admin Login (Owner Access)</h3>
+      <p class="meta">Default ID: <code>admin</code> • Default PIN: <code>2026</code></p>
+      <div><label class="field-label">Admin ID</label><input type="text" id="adminIdInput" placeholder="admin" /></div>
+      <div><label class="field-label">Admin PIN</label><input type="password" id="adminPinInput" placeholder="2026" /></div>
+      <div class="card-actions" style="justify-content:flex-end;">
+        <button class="btn btn-ghost btn-sm" id="closeAdminAuthBtn" type="button">Cancel</button>
+        <button class="btn btn-gold btn-sm" id="submitAdminAuthBtn" type="button">Unlock Admin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div class="modal-backdrop" id="payModal">
+    <div class="modal">
+      <h3 id="payTitle">Enroll & Pay</h3>
+      <p class="meta" id="payPriceInfo"></p>
+      <div class="pay-methods" id="payMethodChips">
+        <button class="pay-chip selected" type="button" data-method="Google Pay">Google Pay</button>
+        <button class="pay-chip" type="button" data-method="PhonePe">PhonePe</button>
+        <button class="pay-chip" type="button" data-method="PayTM">PayTM</button>
+        <button class="pay-chip" type="button" data-method="UPI QR / Card">UPI QR / Card</button>
+      </div>
+      <input type="text" id="payStuName" placeholder="Student Name" required />
+      <input type="email" id="payStuEmail" placeholder="Student Email" required />
+      <input type="text" id="payUtr" placeholder="UPI UTR / Ref No (optional)" />
+      <div class="qr-box">
+        <strong id="qrUpiText">UPI: mraapkaa@okaxis</strong>
+        <a class="btn btn-ghost btn-sm" id="upiIntentLink" href="upi://pay?pa=mraapkaa@okaxis&pn=MR.%20AAPKAA&cu=INR">Open UPI App</a>
+        <div id="gatewayWrap" style="display:none;"><a class="btn btn-neon btn-sm" id="gatewayLinkBtn" href="#" target="_blank" rel="noopener">Open Gateway</a></div>
+      </div>
+      <div class="card-actions" style="justify-content:flex-end;">
+        <button class="btn btn-ghost btn-sm" id="closePayBtn" type="button">Cancel</button>
+        <button class="btn btn-ok btn-sm" id="confirmPayBtn" type="button">Submit Payment & Invoice</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Invoice Modal -->
+  <div class="modal-backdrop" id="invoiceModal">
+    <div class="modal">
+      <div class="invoice-box" id="invoiceContent"></div>
+      <div class="card-actions print-actions" style="justify-content:flex-end;">
+        <button class="btn btn-ghost btn-sm" id="closeInvoiceBtn" type="button">Close</button>
+        <button class="btn btn-neon btn-sm" onclick="window.print()" type="button">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sample PDF Preview Modal -->
+  <div class="modal-backdrop" id="fileModal">
+    <div class="modal" style="width:min(820px,96vw);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <strong id="fileModalTitle">Sample PDF Preview</strong>
+        <button class="btn btn-ghost btn-sm" id="closeFileBtn" type="button">Close</button>
+      </div>
+      <iframe class="preview-frame" id="fileFrame" title="Sample PDF Preview"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const DB_KEY = "mr_aapkaa_portal_v8";
+    const sessionPdfUrls = {};
+
+    const DEFAULT_DB = {
+      admin: { id: "admin", pin: "2026" },
+      settings: {
+        whatsapp: "8978655580",
+        telegram: "https://t.me/mraapkaa",
+        upiId: "mraapkaa@okaxis",
+        orgName: "MR. AAPKAA ACADEMY",
+        channelUrl: "https://youtube.com/@mraapkaa?si=hj8-dwH7NuGTK68q"
+      },
+      students: [],
+      currentStudent: null,
+      courses: [
+        { id: "c1", title: "GK & GS Foundation Batch", exam: "State & Central", price: "₹499", mrp: "₹999", off: "50% OFF", videoUrl: "", samplePdfUrl: "", samplePdfName: "", samplePdfData: "", payLink: "" },
+        { id: "c2", title: "Foundation VOD Combo Batch", exam: "Central (RRB / SSC)", price: "₹799", mrp: "₹1,499", off: "47% OFF", videoUrl: "", samplePdfUrl: "", samplePdfName: "", samplePdfData: "", payLink: "" },
+        { id: "c3", title: "Maths Foundation (Arith + Adv)", exam: "State & Central", price: "₹599", mrp: "₹1,199", off: "50% OFF", videoUrl: "", samplePdfUrl: "", samplePdfName: "", samplePdfData: "", payLink: "" }
+      ],
+      playlist: [
+        { title: "MR. AAPKAA Channel Feed", embedUrl: "https://www.youtube.com/embed?listType=search&list=mraapkaa" }
+      ],
+      orders: [],
+      chats: [
+        { sender: "Admin", exam: "State & Central", text: "Welcome to MR. AAPKAA! State & Central exams doubts ikkada rayandi leda 8978655580 ki WhatsApp cheyandi." }
+      ]
+    };
+
+    function loadDb() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (!raw) return structuredClone(DEFAULT_DB);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_DB),
+          ...parsed,
+          admin: { ...DEFAULT_DB.admin, ...(parsed.admin || {}) },
+          settings: { ...DEFAULT_DB.settings, ...(parsed.settings || {}) }
+        };
+      } catch {
+        return structuredClone(DEFAULT_DB);
+      }
+    }
+
+    let db = loadDb();
+    let isAdminLoggedIn = false;
+    let stuAuthMode = "login";
+    let selectedPayMethod = "Google Pay";
+    let activePayCourse = null;
+
+    function saveDb() {
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+      renderAll();
+    }
+
+    function escapeHtml(s = "") {
+      return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function cleanWa(num) {
+      const digits = String(num || "8978655580").replace(/\D/g, "");
+      return digits.length === 10 ? "91" + digits : digits || "918978655580";
+    }
+
+    function toYouTubeEmbed(urlOrId = "") {
+      const s = (urlOrId || "").trim();
+      if (!s) return "";
+      if (s.includes("youtube.com/embed/")) return s;
+      const sh = s.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/);
+      if (sh) return `https://www.youtube.com/embed/${sh[1]}`;
+      const wa = s.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
+      if (wa) return `https://www.youtube.com/embed/${wa[1]}`;
+      if (/^[A-Za-z0-9_-]{8,15}$/.test(s)) return `https://www.youtube.com/embed/${s}`;
+      return s;
+    }
+
+    function parseAmountNum(priceStr = "") {
+      const m = String(priceStr).replace(/,/g, "").match(/(\d+(\.\d+)?)/);
+      return m ? m[1] : "";
+    }
+
+    function getSamplePdfUrl(course) {
+      return sessionPdfUrls[course.id] || course.samplePdfData || course.samplePdfUrl || "";
+    }
+
+    function renderCourses() {
+      const grid = document.getElementById("coursesGrid");
+      grid.innerHTML = db.courses.map((c) => {
+        const order = db.currentStudent
+          ? db.orders.find((o) => o.courseId === c.id && (o.studentContact === db.currentStudent.contact || o.email === db.currentStudent.contact))
+          : null;
+        let actionBtn = "";
+        if (!db.currentStudent) {
+          actionBtn = `<button class="btn btn-neon btn-sm" type="button" onclick="openStudentAuth('login')">Login to Enroll</button>`;
+        } else if (order && order.unlocked) {
+          actionBtn = `<a class="btn btn-ok btn-sm" href="#classroom">Unlocked — Open</a>`;
+        } else if (order) {
+          actionBtn = `<span class="meta">Payment submitted (Admin unlock pending)</span>`;
+        } else {
+          actionBtn = `<button class="btn btn-neon btn-sm" type="button" onclick="openPayModal('${c.id}')">Enroll & Pay</button>`;
+        }
+
+        const adminEditBtn = isAdminLoggedIn
+          ? `<button class="btn btn-ghost btn-sm" type="button" onclick="editCourseInAdmin('${c.id}')">Edit</button>`
+          : "";
+
+        return `
+          <article class="course-card">
+            <div class="course-thumb">${escapeHtml(c.title)}</div>
+            <div class="course-body">
+              <h3>${escapeHtml(c.title)}</h3>
+              <div class="meta">${escapeHtml(c.exam || "State & Central")}</div>
+              <div class="price-values">
+                <span class="price">${escapeHtml(c.price || "₹--")}</span>
+                ${c.mrp ? `<span class="strike">${escapeHtml(c.mrp)}</span>` : ""}
+                ${c.off ? `<span class="off">${escapeHtml(c.off)}</span>` : ""}
+              </div>
+              <div class="card-actions">${actionBtn}${adminEditBtn}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderPlaylist() {
+      const list = document.getElementById("ytPlaylist");
+      list.innerHTML = db.playlist.map((item, i) => `
+        <button class="playlist-btn ${i === 0 ? "active" : ""}" type="button" onclick="playYt(${i}, this)">${escapeHtml(item.title)}</button>
+      `).join("");
+      if (db.playlist[0]) {
+        document.getElementById("ytFrame").src = db.playlist[0].embedUrl;
+        document.getElementById("ytActiveTitle").textContent = db.playlist[0].title;
+      }
+      document.getElementById("ytChannelLink").href = db.settings.channelUrl;
+    }
+
+    window.playYt = function (index, btn) {
+      const item = db.playlist[index];
+      if (!item) return;
+      document.getElementById("ytFrame").src = item.embedUrl;
+      document.getElementById("ytActiveTitle").textContent = item.title;
+      document.querySelectorAll(".playlist-btn").forEach((el) => el.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    };
+
+    function renderClassroom() {
+      const box = document.getElementById("classroomBox");
+      if (!db.currentStudent) {
+        box.innerHTML = `<p class="meta">Mee dashboard chudadaniki <strong>Student Login</strong> cheyandi.</p>`;
+        return;
+      }
+      const myOrders = db.orders.filter((o) => o.studentContact === db.currentStudent.contact || o.email === db.currentStudent.contact);
+      let html = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);">
+          <div>
+            <strong>Student: ${escapeHtml(db.currentStudent.name)}</strong>
+            <div class="meta">${escapeHtml(db.currentStudent.contact)}</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" onclick="logoutStudent()">Logout</button>
+        </div>
+      `;
+      if (!myOrders.length) {
+        html += `<p class="meta" style="margin-top:12px;">Inka emi course enroll avaledu. Courses lo Enroll & Pay cheyandi.</p>`;
+        box.innerHTML = html;
+        return;
+      }
+      html += myOrders.map((o) => {
+        const course = db.courses.find((c) => c.id === o.courseId) || {};
+        const pdfUrl = getSamplePdfUrl(course);
+        const embed = toYouTubeEmbed(course.videoUrl);
+        if (!o.unlocked) {
+          return `
+            <div class="lesson-item">
+              <div>
+                <strong>${escapeHtml(o.courseTitle)}</strong>
+                <div class="meta">Invoice ${escapeHtml(o.invNo)} • ${escapeHtml(o.method)} • Status: <strong>Pending Admin Unlock</strong></div>
+              </div>
+              <a class="btn btn-ok btn-sm" href="https://wa.me/${cleanWa(db.settings.whatsapp)}?text=${encodeURIComponent("Hi Admin, paid for " + o.courseTitle + " | Invoice: " + o.invNo)}" target="_blank" rel="noopener">Share on WhatsApp</a>
+            </div>
+          `;
+        }
+        return `
+          <div class="lesson-item">
+            <div>
+              <strong>${escapeHtml(o.courseTitle)}</strong>
+              <div class="meta">Unlocked • Invoice ${escapeHtml(o.invNo)}${course.samplePdfName ? " • Sample PDF: " + escapeHtml(course.samplePdfName) : ""}</div>
+            </div>
+            <div class="card-actions" style="margin:0;">
+              ${embed ? `<button class="btn btn-neon btn-sm" type="button" onclick="openCourseVideo('${escapeHtml(o.courseTitle)}','${escapeHtml(embed)}')">Watch Video</button>` : ""}
+              ${pdfUrl ? `<button class="btn btn-ghost btn-sm" type="button" onclick="openPdfPreview('${escapeHtml(o.courseTitle)}','${escapeHtml(pdfUrl)}')">Sample PDF</button>` : `<span class="meta">Sample PDF pending</span>`}
+            </div>
+          </div>
+        `;
+      }).join("");
+      box.innerHTML = html;
+    }
+
+    function renderChat() {
+      const log = document.getElementById("chatLog");
+      log.innerHTML = db.chats.map((m) => `
+        <div class="chat-msg ${m.sender === "Admin" ? "admin-reply" : ""}">
+          <strong>${escapeHtml(m.sender)}</strong> <span class="meta">[${escapeHtml(m.exam || "General")}]</span>: ${escapeHtml(m.text)}
+        </div>
+      `).join("");
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function renderAdminAccessTable() {
+      const wrap = document.getElementById("adminAccessTable");
+      if (!db.orders.length) {
+        wrap.innerHTML = `<p class="meta">No student payments yet.</p>`;
+        return;
+      }
+      wrap.innerHTML = `
+        <table>
+          <thead><tr><th>Invoice</th><th>Student</th><th>Course</th><th>App / UTR</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            ${db.orders.map((o) => `
+              <tr>
+                <td>${escapeHtml(o.invNo)}</td>
+                <td>${escapeHtml(o.studentName)}<div class="meta">${escapeHtml(o.email)}</div></td>
+                <td>${escapeHtml(o.courseTitle)}</td>
+                <td>${escapeHtml(o.method)} ${o.utr ? "/ " + escapeHtml(o.utr) : ""}</td>
+                <td>${o.unlocked ? "<strong style='color:var(--ok)'>Unlocked</strong>" : "Pending"}</td>
+                <td>
+                  <button class="btn ${o.unlocked ? "btn-ghost" : "btn-ok"} btn-sm" type="button" onclick="toggleOrderUnlock('${o.id}')">
+                    ${o.unlocked ? "Lock" : "Unlock Access"}
+                  </button>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderAll() {
+      document.getElementById("yr").textContent = new Date().getFullYear();
+      const waNum = cleanWa(db.settings.whatsapp);
+      const waUrl = `https://wa.me/${waNum}`;
+      const tgUrl = db.settings.telegram || "https://t.me/mraapkaa";
+
+      ["waHeroBtn", "waChatLink", "waProfileBtn"].forEach((id) => { document.getElementById(id).href = waUrl; });
+      ["tgHeroBtn", "tgChatLink", "tgProfileBtn"].forEach((id) => { document.getElementById(id).href = tgUrl; });
+      document.getElementById("tgDisplay").textContent = "Telegram: " + tgUrl;
+      document.getElementById("helpWaText").textContent = db.settings.whatsapp || "8978655580";
+
+      document.getElementById("statCourses").textContent = db.courses.length;
+      document.getElementById("statStudents").textContent = db.students.length;
+      document.getElementById("statOrders").textContent = db.orders.length;
+      document.getElementById("statUnlocked").textContent = db.orders.filter((o) => o.unlocked).length;
+
+      document.getElementById("studentAuthBtn").textContent = db.currentStudent ? db.currentStudent.name : "Student Login";
+      document.getElementById("adminLoginBtn").textContent = isAdminLoggedIn ? "Admin Panel" : "Admin Login";
+      document.getElementById("adminPanel").classList.toggle("open", isAdminLoggedIn);
+      document.getElementById("adminBackupBar").style.display = isAdminLoggedIn ? "flex" : "none";
+
+      if (isAdminLoggedIn) {
+        document.getElementById("waInput").value = db.settings.whatsapp;
+        document.getElementById("tgInput").value = db.settings.telegram;
+        document.getElementById("upiInput").value = db.settings.upiId;
+        document.getElementById("orgInput").value = db.settings.orgName;
+        renderAdminAccessTable();
+      }
+
+      renderCourses();
+      renderPlaylist();
+      renderClassroom();
+      renderChat();
+    }
+
+    // Student Auth
+    const stuAuthModal = document.getElementById("studentAuthModal");
+    function openStudentAuth(mode = "login") {
+      stuAuthMode = mode;
+      document.getElementById("tabStuLogin").classList.toggle("active", mode === "login");
+      document.getElementById("tabStuRegister").classList.toggle("active", mode === "register");
+      document.getElementById("stuRegNameWrap").style.display = mode === "register" ? "block" : "none";
+      stuAuthModal.classList.add("open");
+    }
+    window.openStudentAuth = openStudentAuth;
+    window.logoutStudent = function () { db.currentStudent = null; saveDb(); };
+
+    document.getElementById("studentAuthBtn").addEventListener("click", () => openStudentAuth("login"));
+    document.getElementById("closeStuAuthBtn").addEventListener("click", () => stuAuthModal.classList.remove("open"));
+    document.getElementById("tabStuLogin").addEventListener("click", () => openStudentAuth("login"));
+    document.getElementById("tabStuRegister").addEventListener("click", () => openStudentAuth("register"));
+
+    document.getElementById("submitStuAuthBtn").addEventListener("click", () => {
+      const contact = document.getElementById("stuAuthContact").value.trim();
+      const pass = document.getElementById("stuAuthPass").value.trim();
+      const name = document.getElementById("stuRegName").value.trim() || contact.split("@")[0];
+      if (!contact || !pass) return alert("Email/Mobile mariyu Password ivvandi.");
+      const existing = db.students.find((s) => s.contact === contact);
+      if (stuAuthMode === "register") {
+        if (existing) return alert("Already registered. Login cheyandi.");
+        db.students.push({ name, contact, pass });
+        db.currentStudent = { name, contact };
+      } else {
+        if (!existing) {
+          db.students.push({ name, contact, pass });
+          db.currentStudent = { name, contact };
+        } else {
+          if (existing.pass !== pass) return alert("Wrong password.");
+          db.currentStudent = { name: existing.name, contact: existing.contact };
+        }
+      }
+      saveDb();
+      stuAuthModal.classList.remove("open");
+    });
+
+    // Separate Admin Auth
+    const adminAuthModal = document.getElementById("adminAuthModal");
+    document.getElementById("adminLoginBtn").addEventListener("click", () => {
+      if (isAdminLoggedIn) {
+        document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      adminAuthModal.classList.add("open");
+    });
+    document.getElementById("closeAdminAuthBtn").addEventListener("click", () => adminAuthModal.classList.remove("open"));
+    document.getElementById("submitAdminAuthBtn").addEventListener("click", () => {
+      const aid = document.getElementById("adminIdInput").value.trim();
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (aid === db.admin.id && pin === db.admin.pin) {
+        isAdminLoggedIn = true;
+        adminAuthModal.classList.remove("open");
+        renderAll();
+        document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+      } else {
+        alert("Invalid Admin ID or PIN");
+      }
+    });
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+      isAdminLoggedIn = false;
+      renderAll();
+    });
+    document.getElementById("changeAdminCredsBtn").addEventListener("click", () => {
+      const nextId = prompt("New Admin ID:", db.admin.id);
+      const nextPin = prompt("New Admin PIN:", db.admin.pin);
+      if (nextId && nextPin) {
+        db.admin = { id: nextId.trim(), pin: nextPin.trim() };
+        saveDb();
+        alert("Admin login updated!");
+      }
+    });
+
+    // Admin Course & PDF Edit
+    window.editCourseInAdmin = function (id) {
+      if (!isAdminLoggedIn) return;
+      const c = db.courses.find((x) => x.id === id);
+      if (!c) return;
+      document.getElementById("editCourseId").value = c.id;
+      document.getElementById("cTitle").value = c.title;
+      document.getElementById("cExam").value = c.exam || "";
+      document.getElementById("cPrice").value = c.price;
+      document.getElementById("cMrp").value = c.mrp;
+      document.getElementById("cOff").value = c.off;
+      document.getElementById("cVideoUrl").value = c.videoUrl;
+      document.getElementById("cSamplePdfUrl").value = c.samplePdfUrl;
+      document.getElementById("cPayLink").value = c.payLink;
+      document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+    };
+
+    document.getElementById("saveCourseBtn").addEventListener("click", () => {
+      if (!isAdminLoggedIn) return;
+      const title = document.getElementById("cTitle").value.trim();
+      if (!title) return alert("Course title ivvandi.");
+      const id = document.getElementById("editCourseId").value || ("c_" + Date.now());
+      const prev = db.courses.find((x) => x.id === id) || {};
+      const item = {
+        id, title,
+        exam: document.getElementById("cExam").value.trim() || "State & Central",
+        price: document.getElementById("cPrice").value.trim() || "₹--",
+        mrp: document.getElementById("cMrp").value.trim(),
+        off: document.getElementById("cOff").value.trim(),
+        videoUrl: document.getElementById("cVideoUrl").value.trim(),
+        samplePdfUrl: document.getElementById("cSamplePdfUrl").value.trim(),
+        samplePdfName: prev.samplePdfName || "",
+        samplePdfData: prev.samplePdfData || "",
+        payLink: document.getElementById("cPayLink").value.trim()
+      };
+      const commit = (updated) => {
+        const idx = db.courses.findIndex((x) => x.id === id);
+        if (idx >= 0) db.courses[idx] = updated; else db.courses.push(updated);
+        saveDb();
+        document.getElementById("clearCourseFormBtn").click();
+      };
+      const fileInput = document.getElementById("cSamplePdfUpload");
+      if (fileInput.files && fileInput.files[0]) {
+        const f = fileInput.files[0];
+        item.samplePdfName = f.name;
+        sessionPdfUrls[id] = URL.createObjectURL(f);
+        if (f.size <= 2 * 1024 * 1024) {
+          const reader = new FileReader();
+          reader.onload = () => { item.samplePdfData = reader.result; commit(item); };
+          reader.readAsDataURL(f);
+          return;
+        }
+      }
+      commit(item);
+    });
+
+    document.getElementById("clearCourseFormBtn").addEventListener("click", () => {
+      ["editCourseId", "cTitle", "cExam", "cPrice", "cMrp", "cOff", "cVideoUrl", "cSamplePdfUrl", "cSamplePdfUpload", "cPayLink"].forEach((k) => (document.getElementById(k).value = ""));
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      if (!isAdminLoggedIn) return;
+      db.settings.whatsapp = document.getElementById("waInput").value.trim() || "8978655580";
+      db.settings.telegram = document.getElementById("tgInput").value.trim() || "https://t.me/mraapkaa";
+      db.settings.upiId = document.getElementById("upiInput").value.trim() || "mraapkaa@okaxis";
+      db.settings.orgName = document.getElementById("orgInput").value.trim() || "MR. AAPKAA ACADEMY";
+      saveDb();
+      alert("Settings saved!");
+    });
+
+    window.toggleOrderUnlock = function (orderId) {
+      if (!isAdminLoggedIn) return;
+      const o = db.orders.find((x) => x.id === orderId);
+      if (!o) return;
+      o.unlocked = !o.unlocked;
+      saveDb();
+    };
+
+    // Chat
+    document.getElementById("sendChatBtn").addEventListener("click", () => {
+      const text = document.getElementById("chatMsgInput").value.trim();
+      const exam = document.getElementById("chatExamType").value;
+      if (!text) return;
+      const sender = db.currentStudent ? db.currentStudent.name : "Student";
+      db.chats.push({ sender, exam, text });
+      document.getElementById("chatMsgInput").value = "";
+      saveDb();
+    });
+    document.getElementById("sendAdminReplyBtn").addEventListener("click", () => {
+      if (!isAdminLoggedIn) return;
+      const text = document.getElementById("adminReplyInput").value.trim();
+      if (!text) return;
+      db.chats.push({ sender: "Admin", exam: "State & Central", text });
+      document.getElementById("adminReplyInput").value = "";
+      saveDb();
+    });
+
+    // Video & PDF Preview
+    window.openCourseVideo = function (title, embedUrl) {
+      document.getElementById("ytFrame").src = embedUrl;
+      document.getElementById("ytActiveTitle").textContent = title;
+      document.getElementById("youtube-hub").scrollIntoView({ behavior: "smooth" });
+    };
+    window.openPdfPreview = function (title, url) {
+      document.getElementById("fileModalTitle").textContent = title + " — Sample PDF";
+      document.getElementById("fileFrame").src = url;
+      document.getElementById("fileModal").classList.add("open");
+    };
+    document.getElementById("closeFileBtn").addEventListener("click", () => {
+      document.getElementById("fileModal").classList.remove("open");
+      document.getElementById("fileFrame").src = "";
+    });
+
+    // Payments
+    const payModal = document.getElementById("payModal");
+    document.querySelectorAll(".pay-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".pay-chip").forEach((el) => el.classList.remove("selected"));
+        chip.classList.add("selected");
+        selectedPayMethod = chip.dataset.method;
+      });
+    });
+
+    window.openPayModal = function (courseId) {
+      if (!db.currentStudent) { openStudentAuth("login"); return; }
+      const c = db.courses.find((x) => x.id === courseId);
+      if (!c) return;
+      activePayCourse = c;
+      document.getElementById("payTitle").textContent = `Enroll: ${c.title}`;
+      document.getElementById("payPriceInfo").textContent = `Amount: ${c.price} • GPay, PhonePe, PayTM, UPI QR`;
+      document.getElementById("qrUpiText").textContent = `UPI: ${db.settings.upiId}`;
+      const amt = parseAmountNum(c.price);
+      document.getElementById("upiIntentLink").href = `upi://pay?pa=${encodeURIComponent(db.settings.upiId)}&pn=${encodeURIComponent(db.settings.orgName)}&cu=INR${amt ? `&am=${amt}` : ""}`;
+      const gwWrap = document.getElementById("gatewayWrap");
+      if (c.payLink) { document.getElementById("gatewayLinkBtn").href = c.payLink; gwWrap.style.display = "block"; }
+      else { gwWrap.style.display = "none"; }
+      document.getElementById("payStuName").value = db.currentStudent.name || "";
+      if (db.currentStudent.contact.includes("@")) document.getElementById("payStuEmail").value = db.currentStudent.contact;
+      payModal.classList.add("open");
+    };
+    document.getElementById("closePayBtn").addEventListener("click", () => payModal.classList.remove("open"));
+
+    document.getElementById("confirmPayBtn").addEventListener("click", () => {
+      if (!activePayCourse || !db.currentStudent) return;
+      const studentName = document.getElementById("payStuName").value.trim();
+      const email = document.getElementById("payStuEmail").value.trim();
+      if (!studentName || !email) return alert("Name mariyu Email ivvandi.");
+      const utr = document.getElementById("payUtr").value.trim();
+      const order = {
+        id: "ord_" + Date.now(),
+        invNo: "INV-" + String(Date.now()).slice(-6),
+        date: new Date().toLocaleDateString("en-IN"),
+        studentContact: db.currentStudent.contact,
+        studentName, email,
+        courseId: activePayCourse.id,
+        courseTitle: activePayCourse.title,
+        amount: activePayCourse.price,
+        method: selectedPayMethod,
+        utr,
+        unlocked: false
+      };
+      db.orders.unshift(order);
+      saveDb();
+      payModal.classList.remove("open");
+      document.getElementById("payUtr").value = "";
+
+      document.getElementById("invoiceContent").innerHTML = `
+        <h3 style="margin-bottom:4px;">${escapeHtml(db.settings.orgName)}</h3>
+        <div style="font-size:0.82rem;color:#475569;margin-bottom:12px;">Invoice #${escapeHtml(order.invNo)} • Pending Admin Unlock</div>
+        <div class="invoice-row"><span>Student</span><strong>${escapeHtml(order.studentName)}</strong></div>
+        <div class="invoice-row"><span>Course</span><strong>${escapeHtml(order.courseTitle)}</strong></div>
+        <div class="invoice-row"><span>Payment App</span><strong>${escapeHtml(order.method)}</strong></div>
+        <div class="invoice-row"><span>UTR</span><span>${escapeHtml(order.utr || "Not provided")}</span></div>
+        <div class="invoice-row"><span>Amount</span><strong>${escapeHtml(order.amount)}</strong></div>
+      `;
+      document.getElementById("invoiceModal").classList.add("open");
+    });
+    document.getElementById("closeInvoiceBtn").addEventListener("click", () => document.getElementById("invoiceModal").classList.remove("open"));
+
+    // Backup JSON (Admin only)
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      if (!isAdminLoggedIn) return;
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "mr-aapkaa-admin-backup.json";
+      a.click();
+    });
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      if (!isAdminLoggedIn) return;
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          db = { ...structuredClone(DEFAULT_DB), ...parsed, admin: { ...DEFAULT_DB.admin, ...(parsed.admin || {}) }, settings: { ...DEFAULT_DB.settings, ...(parsed.settings || {}) } };
+          saveDb();
+          alert("Imported!");
+        } catch { alert("Invalid JSON"); }
+      };
+      reader.readAsText(file);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
