@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MR. AAPKAA — Admin Portal, Courses & Invoices</title>
+  <title>MR. AAPKAA — Exam Portal, YouTube Player, Admin & Payments</title>
   <style>
     :root {
       --bg: #070b18;
@@ -14,8 +14,9 @@
       --cyan: #18d2ff;
       --pink: #ff2e93;
       --ok: #22c55e;
+      --warn: #f59e0b;
       --border: rgba(24, 210, 255, 0.24);
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,11 +28,12 @@
       line-height: 1.55;
     }
 
-    .container { width: min(1220px, 92%); margin: 0 auto; }
+    .container { width: min(1240px, 92%); margin: 0 auto; }
 
+    /* Header */
     header {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(7, 11, 24, 0.94);
+      position: sticky; top: 0; z-index: 120;
+      background: rgba(7, 11, 24, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -57,18 +59,20 @@
     nav::-webkit-scrollbar { display: none; }
     nav a { text-decoration: none; color: #cbd5e1; font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
     nav a:hover { color: var(--cyan); }
-    .nav-actions { display: flex; gap: 8px; align-items: center; }
+    .nav-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 15px; border-radius: 11px; border: 1px solid var(--border);
-      font-weight: 700; font-size: 0.86rem; cursor: pointer; text-decoration: none;
-      transition: transform 0.15s ease;
+      padding: 9px 14px; border-radius: 11px; border: 1px solid var(--border);
+      font-weight: 700; font-size: 0.85rem; cursor: pointer; text-decoration: none;
+      transition: transform 0.14s ease, opacity 0.14s ease;
     }
     .btn:hover { transform: translateY(-1px); }
     .btn-neon { background: linear-gradient(135deg, var(--cyan), var(--pink)); color: #070b18; border: none; }
     .btn-ghost { background: var(--surface-2); color: var(--ink); }
     .btn-ok { background: rgba(34, 197, 94, 0.18); color: #86efac; border-color: rgba(34, 197, 94, 0.45); }
+    .btn-warn { background: rgba(245, 158, 11, 0.18); color: #fde68a; border-color: rgba(245, 158, 11, 0.45); }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); }
     .btn-sm { padding: 7px 11px; font-size: 0.8rem; }
 
     .updates-bar {
@@ -82,14 +86,17 @@
     }
 
     section { padding: 34px 0; }
-    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 16px; }
+    .sec-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end;
+      gap: 12px; margin-bottom: 16px;
+    }
     .sec-head h2 { font-size: 1.48rem; }
     .sec-head p { color: var(--muted); font-size: 0.9rem; }
 
     .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; }
     .hero-banner {
       background:
-        radial-gradient(circle at 85% 20%, rgba(255, 46, 147, 0.25), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(255, 46, 147, 0.26), transparent 45%),
         radial-gradient(circle at 15% 85%, rgba(24, 210, 255, 0.24), transparent 50%),
         linear-gradient(135deg, #0b132b, #172554);
       border: 1px solid var(--border); border-radius: 22px; padding: 32px; box-shadow: var(--shadow);
@@ -109,7 +116,21 @@
     .stat-box strong { display: block; color: var(--cyan); font-size: 1.1rem; }
     .stat-box span { font-size: 0.78rem; color: var(--muted); }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    /* Admin Panel */
+    .admin-panel {
+      display: none; background: var(--surface); border: 1.5px solid var(--pink);
+      border-radius: 20px; padding: 22px; box-shadow: var(--shadow);
+    }
+    .admin-panel.open { display: block; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; margin: 12px 0 16px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); font: inherit;
+    }
+    label.field-label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+
+    /* Courses */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
     .course-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
       overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
@@ -119,6 +140,8 @@
       display: flex; align-items: flex-end;
       background: linear-gradient(135deg, #0369a1, #2563eb);
     }
+    .course-card:nth-child(2) .course-thumb { background: linear-gradient(135deg, #0f766e, #0891b2); }
+    .course-card:nth-child(3) .course-thumb { background: linear-gradient(135deg, #9d174d, #4f46e5); }
     .course-body { padding: 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
     .meta { font-size: 0.83rem; color: var(--muted); }
     .price-values { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: auto; }
@@ -130,58 +153,86 @@
     }
     .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 
-    /* Admin Panel */
-    .admin-panel {
-      display: none; background: var(--surface); border: 1.5px solid var(--pink);
-      border-radius: 20px; padding: 22px; box-shadow: var(--shadow); margin-top: 12px;
+    /* YouTube Player Section */
+    .yt-grid { display: grid; grid-template-columns: 1.45fr 0.55fr; gap: 18px; }
+    .player-frame-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      background: #000; border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
     }
-    .admin-panel.open { display: block; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 14px 0; }
-    input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); font: inherit;
-    }
-
-    /* Classroom & Updates */
+    .player-frame-wrap iframe { width: 100%; height: 100%; border: 0; }
     .box {
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+      box-shadow: var(--shadow);
     }
     .lesson-item {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 10px; padding: 12px; border-radius: 12px; background: var(--surface-2); margin-top: 10px;
     }
+    .playlist-btn {
+      width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+      cursor: pointer; font: inherit; margin-bottom: 8px;
+    }
+    .playlist-btn.active { border-color: var(--cyan); background: rgba(24, 210, 255, 0.14); }
+
+    /* Payment Options */
+    .pay-methods { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 10px 0; }
+    .pay-chip {
+      padding: 10px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--ink); font-weight: 700; font-size: 0.84rem;
+      cursor: pointer; text-align: center;
+    }
+    .pay-chip.selected { border-color: var(--cyan); background: rgba(24, 210, 255, 0.16); color: var(--cyan); }
+    .qr-box {
+      background: #fff; color: #0f172a; border-radius: 12px; padding: 14px; text-align: center;
+      display: grid; gap: 6px;
+    }
 
     /* Modals */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
-      display: none; place-items: center; z-index: 200; padding: 16px;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
+      display: none; place-items: center; z-index: 250; padding: 16px;
     }
     .modal-backdrop.open { display: grid; }
     .modal {
-      width: min(500px, 100%); background: var(--surface); border: 1px solid var(--border);
+      width: min(520px, 100%); background: var(--surface); border: 1px solid var(--border);
       border-radius: 18px; padding: 22px; box-shadow: var(--shadow); display: grid; gap: 12px;
-      max-height: 90vh; overflow-y: auto;
+      max-height: 92vh; overflow-y: auto;
     }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      flex: 1; padding: 9px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--ink); font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: linear-gradient(135deg, var(--cyan), var(--pink)); color: #070b18; border: none; }
+
     .invoice-box {
       background: #fff; color: #0f172a; border-radius: 14px; padding: 18px; font-size: 0.9rem;
     }
-    .invoice-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #cbd5e1; }
+    .invoice-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed #cbd5e1; }
+
+    /* File Previewer Modal */
+    .preview-frame { width: 100%; height: 65vh; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
 
     footer {
-      background: #050812; border-top: 1px solid var(--border); padding: 32px 0; margin-top: 32px;
+      background: #050812; border-top: 1px solid var(--border); padding: 30px 0; margin-top: 32px;
       text-align: center; color: var(--muted); font-size: 0.86rem;
     }
 
     @media print {
-      header, .updates-bar, .admin-panel, section, footer, .modal-backdrop > .modal > :not(.invoice-box):not(.print-hide-end) { display: none !important; }
+      header, .updates-bar, .admin-panel, section, footer, .modal-backdrop:not(#invoiceModal) { display: none !important; }
       body { background: #fff; }
-      .modal-backdrop.open { position: static; background: #fff; display: block; padding: 0; }
-      .modal { border: none; box-shadow: none; max-height: none; }
+      #invoiceModal.open { position: static; background: #fff; display: block; padding: 0; }
+      #invoiceModal .modal { border: none; box-shadow: none; max-height: none; }
       .print-actions { display: none !important; }
     }
 
-    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 920px) {
+      .hero-grid, .yt-grid { grid-template-columns: 1fr; }
+    }
   </style>
+  <meta name="description" content="MR. AAPKAA Official Portal — https://mraapkaa.github.io/mrappka/#courses" />
+  <link rel="canonical" href="https://mraapkaa.github.io/mrappka/#courses" />
 </head>
 <body>
   <header>
@@ -193,11 +244,14 @@
       </a>
       <nav>
         <a href="#courses">Courses</a>
+        <a href="#youtube-hub">YouTube</a>
         <a href="#classroom">Classroom</a>
         <a href="#updates">Updates</a>
       </nav>
       <div class="nav-actions">
-        <button class="btn btn-neon btn-sm" id="toggleAdminBtn" type="button">Admin Panel</button>
+        <span id="userPill" class="meta" style="display:none;color:var(--cyan);font-weight:700;"></span>
+        <button class="btn btn-ghost btn-sm" id="openAuthBtn" type="button">Login / Sign Up</button>
+        <button class="btn btn-neon btn-sm" id="toggleAdminBtn" type="button">Admin</button>
       </div>
     </div>
   </header>
@@ -205,7 +259,7 @@
   <div class="updates-bar">
     <div class="container updates-inner">
       <span class="badge-live">UPDATE</span>
-      <span id="tickerText">New batches, video links, mariyu PDF notes admin panel nundi instant ga add cheyandi.</span>
+      <span id="tickerText">MR. AAPKAA Portal ready — Login/Sign Up, PayTM/GPay/PhonePe, YouTube Player, PDF/Files, Admin Panel.</span>
     </div>
   </div>
 
@@ -213,34 +267,40 @@
     <section class="hero container">
       <div class="hero-grid">
         <div class="hero-banner">
-          <span style="color:var(--cyan);font-weight:800;font-size:0.82rem;">MR. AAPKAA • ADMIN-CONTROLLED LMS</span>
-          <h1>Courses, Videos, Payment & <span>Invoices</span></h1>
-          <p>Admin panel lo kottha course add cheyandi, price edit cheyandi, video/file links attach cheyandi; student enroll ayyaka classroom open avutundi & invoice generate avutundi.</p>
+          <span style="color:var(--cyan);font-weight:800;font-size:0.82rem;">MR. AAPKAA • OFFICIAL PORTAL</span>
+          <h1>Courses, <span>MR. AAPKAA</span> YouTube, Payments & Invoices</h1>
+          <p>Student Login/Sign Up, PayTM / Google Pay / PhonePe / UPI QR checkout, instant invoice, PDF/file viewer, mariyu Admin Panel anni okate file lo.</p>
           <div class="card-actions">
-            <a class="btn btn-neon" href="#courses">Browse Courses</a>
-            <button class="btn btn-ghost" id="openInvoicesBtn" type="button">My Invoices</button>
+            <a class="btn btn-neon" href="#courses">Explore Courses</a>
+            <a class="btn btn-ghost" href="#youtube-hub">Watch MR. AAPKAA</a>
+            <button class="btn btn-ghost" id="openInvoicesBtn" type="button">Invoices</button>
           </div>
         </div>
         <aside class="hero-side">
-          <strong>Admin Control Status</strong>
+          <strong>Portal Overview</strong>
           <div class="stat-row">
             <div class="stat-box"><strong id="statCourses">0</strong><span>Courses</span></div>
             <div class="stat-box"><strong id="statOrders">0</strong><span>Enrollments</span></div>
+            <div class="stat-box"><strong id="statUsers">0</strong><span>Users</span></div>
+            <div class="stat-box"><strong id="statFiles">0</strong><span>Files/PDFs</span></div>
           </div>
-          <button class="btn btn-ghost btn-sm" id="exportJsonBtn" type="button">Export Backup JSON</button>
-          <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
-            Import JSON <input type="file" id="importJsonInput" accept=".json" hidden />
-          </label>
+          <div class="card-actions">
+            <button class="btn btn-ghost btn-sm" id="exportJsonBtn" type="button">Export JSON</button>
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+              Import JSON <input type="file" id="importJsonInput" accept=".json" hidden />
+            </label>
+          </div>
         </aside>
       </div>
     </section>
 
+    <!-- Admin Panel -->
     <section class="container">
       <div class="admin-panel" id="adminPanel">
         <div class="sec-head">
           <div>
             <h2>Admin Control Center</h2>
-            <p>Default PIN: <code>2026</code> (browser lo save ayina data ni export/import chesukovacchu).</p>
+            <p>PIN: <code>2026</code> • Courses, prices, YouTube videos, PDF/file uploads (local browser preview + URL), updates & UPI settings.</p>
           </div>
           <button class="btn btn-ghost btn-sm" id="resetDefaultBtn" type="button">Reset Defaults</button>
         </div>
@@ -248,78 +308,140 @@
         <h3>1. Add / Edit Course</h3>
         <div class="form-grid">
           <input type="hidden" id="editCourseId" />
-          <input type="text" id="cTitle" placeholder="Course Title (e.g. RRB NTPC GK Batch)" />
-          <input type="text" id="cMentor" placeholder="Mentor (e.g. MR. AAPKAA Team)" />
-          <input type="text" id="cPrice" placeholder="Offer Price (e.g. ₹999)" />
-          <input type="text" id="cMrp" placeholder="MRP (e.g. ₹1,499)" />
-          <input type="text" id="cOff" placeholder="Discount (e.g. 33% OFF)" />
-          <input type="text" id="cVideoUrl" placeholder="Video Link (YouTube / Drive / MP4 URL)" />
-          <input type="text" id="cFileUrl" placeholder="Notes / PDF Link (Drive / GitHub URL)" />
-          <input type="text" id="cPayLink" placeholder="Payment Link (UPI / Razorpay / Stripe URL)" />
+          <div><label class="field-label">Course Title</label><input type="text" id="cTitle" placeholder="e.g. RRB NTPC GK Batch" /></div>
+          <div><label class="field-label">Mentor</label><input type="text" id="cMentor" placeholder="e.g. MR. AAPKAA" /></div>
+          <div><label class="field-label">Offer Price</label><input type="text" id="cPrice" placeholder="e.g. ₹999" /></div>
+          <div><label class="field-label">MRP</label><input type="text" id="cMrp" placeholder="e.g. ₹1,499" /></div>
+          <div><label class="field-label">Discount Tag</label><input type="text" id="cOff" placeholder="e.g. 33% OFF" /></div>
+          <div><label class="field-label">YouTube / Video URL</label><input type="text" id="cVideoUrl" placeholder="https://www.youtube.com/watch?v=..." /></div>
+          <div><label class="field-label">PDF / Notes Link (URL)</label><input type="text" id="cFileUrl" placeholder="https://drive.google.com/..." /></div>
+          <div><label class="field-label">Upload PDF / File (Session Preview)</label><input type="file" id="cFileUpload" accept=".pdf,.png,.jpg,.jpeg,.webp,.txt" /></div>
+          <div><label class="field-label">Razorpay / Gateway Link</label><input type="text" id="cPayLink" placeholder="Optional checkout URL" /></div>
         </div>
         <div class="card-actions">
           <button class="btn btn-neon btn-sm" id="saveCourseBtn" type="button">Save Course</button>
-          <button class="btn btn-ghost btn-sm" id="clearCourseFormBtn" type="button">Clear</button>
+          <button class="btn btn-ghost btn-sm" id="clearCourseFormBtn" type="button">Clear Form</button>
         </div>
 
-        <h3 style="margin-top:22px;">2. Post Live Update / Announcement</h3>
+        <h3 style="margin-top:22px;">2. Add Video to MR. AAPKAA YouTube Player</h3>
         <div class="form-grid">
-          <input type="text" id="uTitle" placeholder="Update Headline (e.g. Class 4 PDF Uploaded)" />
-          <input type="text" id="uBody" placeholder="Details..." />
+          <div><label class="field-label">Video Title</label><input type="text" id="ytTitle" placeholder="e.g. NTPC Strategy in Telugu" /></div>
+          <div><label class="field-label">YouTube URL or Video ID</label><input type="text" id="ytUrl" placeholder="https://youtu.be/... or ID" /></div>
+        </div>
+        <button class="btn btn-ok btn-sm" id="addYtBtn" type="button">Add to Player</button>
+
+        <h3 style="margin-top:22px;">3. Post Update / Announcement</h3>
+        <div class="form-grid">
+          <div><label class="field-label">Headline</label><input type="text" id="uTitle" placeholder="e.g. New PDF Uploaded" /></div>
+          <div><label class="field-label">Details</label><input type="text" id="uBody" placeholder="Announcement text..." /></div>
         </div>
         <button class="btn btn-ok btn-sm" id="postUpdateBtn" type="button">Publish Update</button>
 
-        <h3 style="margin-top:22px;">3. Payment / UPI Settings</h3>
+        <h3 style="margin-top:22px;">4. UPI & Payment Settings</h3>
         <div class="form-grid">
-          <input type="text" id="upiIdInput" placeholder="UPI ID (e.g. mraapkaa@upi)" />
-          <input type="text" id="orgNameInput" placeholder="Academy Name on Invoice" />
+          <div><label class="field-label">UPI ID (PayTM / GPay / PhonePe)</label><input type="text" id="upiIdInput" placeholder="e.g. mraapkaa@okaxis" /></div>
+          <div><label class="field-label">Payee Name</label><input type="text" id="payeeNameInput" placeholder="MR. AAPKAA" /></div>
+          <div><label class="field-label">Invoice Academy Name</label><input type="text" id="orgNameInput" placeholder="MR. AAPKAA ACADEMY" /></div>
         </div>
-        <button class="btn btn-ghost btn-sm" id="saveSettingsBtn" type="button">Save Payment Settings</button>
+        <button class="btn btn-ghost btn-sm" id="saveSettingsBtn" type="button">Save Settings</button>
       </div>
     </section>
 
+    <!-- Courses -->
     <section id="courses" class="container">
       <div class="sec-head">
         <div>
           <h2>Courses & Batches</h2>
-          <p>Enroll chesi payment complete chesthe course unlock + invoice generate avutundi.</p>
+          <p>Enroll & Pay click chesi PayTM, Google Pay, PhonePe, UPI QR, leda Card select cheyandi.</p>
         </div>
       </div>
       <div class="grid-3" id="coursesGrid"></div>
     </section>
 
-    <section id="classroom" class="container">
+    <!-- YouTube Player Hub -->
+    <section id="youtube-hub" class="container">
       <div class="sec-head">
         <div>
-          <h2>My Classroom (Unlocked Courses)</h2>
-          <p>Enrolled courses lo videos mariyu notes/files ikkada open avutayi.</p>
+          <h2>MR. AAPKAA YouTube Player</h2>
+          <p>Mee channel videos ikkada directly play chesukovachu (or YouTube lo open cheyachu).</p>
+        </div>
+        <div class="card-actions" style="margin:0;">
+          <a class="btn btn-ghost btn-sm" id="ytChannelLink" href="https://youtube.com/@mraapkaa?si=hj8-dwH7NuGTK68q" target="_blank" rel="noopener">Open Channel</a>
         </div>
       </div>
-      <div class="box" id="classroomBox">
-        <p class="meta">Inka emi course unlock avaledu. Paina ఏదైనా course lo <strong>Enroll & Pay</strong> click cheyandi.</p>
+      <div class="yt-grid">
+        <div class="box">
+          <div class="player-frame-wrap">
+            <iframe id="ytFrame" src="https://www.youtube.com/embed?listType=search&list=mraapkaa" title="MR. AAPKAA YouTube Player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div style="margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <strong id="ytActiveTitle">MR. AAPKAA Channel Feed</strong>
+            <button class="btn btn-ghost btn-sm" id="editChannelHandleBtn" type="button">Change Channel URL</button>
+          </div>
+        </div>
+        <div class="box">
+          <strong>Playlist</strong>
+          <div id="ytPlaylist" style="margin-top:12px;"></div>
+        </div>
       </div>
     </section>
 
-    <section id="updates" class="container">
+    <!-- Classroom -->
+    <section id="classroom" class="container">
       <div class="sec-head">
         <div>
-          <h2>Latest Updates</h2>
+          <h2>My Classroom (Unlocked Courses & PDFs)</h2>
+          <p>Enroll ayina courses lo videos mariyu PDF/files ikkada open avutayi.</p>
         </div>
+      </div>
+      <div class="box" id="classroomBox"></div>
+    </section>
+
+    <!-- Updates -->
+    <section id="updates" class="container">
+      <div class="sec-head">
+        <div><h2>Latest Updates</h2></div>
       </div>
       <div class="box" id="updatesBox"></div>
     </section>
   </main>
 
   <footer>
-    <div class="container">© <span id="yr"></span> MR. AAPKAA. Admin-controlled static portal (JSON backup supported).</div>
+    <div class="container">© <span id="yr"></span> MR. AAPKAA. Static GitHub Pages note: real-time server DB & automatic UPI verification require a backend/gateway (Razorpay/Supabase/Firebase).</div>
   </footer>
+
+  <!-- Auth Modal (Login / Sign Up) -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabLogin" type="button">Login</button>
+        <button class="tab-btn" id="tabSignup" type="button">Sign Up</button>
+      </div>
+      <div id="signupNameWrap" style="display:none;">
+        <label class="field-label">Full Name</label>
+        <input type="text" id="authName" placeholder="Mee peru" />
+      </div>
+      <div>
+        <label class="field-label">Email or Phone</label>
+        <input type="text" id="authContact" placeholder="student@example.com or 9876543210" />
+      </div>
+      <div>
+        <label class="field-label">Password / PIN</label>
+        <input type="password" id="authPass" placeholder="Password" />
+      </div>
+      <div class="card-actions" style="justify-content:flex-end;">
+        <button class="btn btn-ghost btn-sm" id="closeAuthBtn" type="button">Cancel</button>
+        <button class="btn btn-neon btn-sm" id="submitAuthBtn" type="button">Continue</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Admin PIN Modal -->
   <div class="modal-backdrop" id="pinModal">
     <div class="modal">
       <h3>Admin Unlock</h3>
-      <p class="meta">Enter Admin PIN to edit prices, add courses, and post updates.</p>
-      <input type="password" id="pinInput" placeholder="PIN (default: 2026)" />
+      <p class="meta">Enter Admin PIN (default: <code>2026</code>).</p>
+      <input type="password" id="pinInput" placeholder="Admin PIN" />
       <div class="card-actions" style="justify-content:flex-end;">
         <button class="btn btn-ghost btn-sm" id="closePinBtn" type="button">Cancel</button>
         <button class="btn btn-neon btn-sm" id="verifyPinBtn" type="button">Unlock</button>
@@ -327,24 +449,34 @@
     </div>
   </div>
 
-  <!-- Checkout & Payment Modal -->
+  <!-- Payment Modal (PayTM / GPay / PhonePe / UPI QR / Card) -->
   <div class="modal-backdrop" id="payModal">
     <div class="modal">
       <h3 id="payTitle">Enroll & Pay</h3>
       <p class="meta" id="payPriceInfo"></p>
+
+      <div class="pay-methods" id="payMethodChips">
+        <button class="pay-chip selected" type="button" data-method="Google Pay">Google Pay</button>
+        <button class="pay-chip" type="button" data-method="PhonePe">PhonePe</button>
+        <button class="pay-chip" type="button" data-method="PayTM">PayTM</button>
+        <button class="pay-chip" type="button" data-method="UPI QR / Card">UPI QR / Card</button>
+      </div>
+
       <input type="text" id="stuName" placeholder="Student Full Name" required />
       <input type="email" id="stuEmail" placeholder="Student Email (for invoice)" required />
-      <select id="payMethod">
-        <option value="UPI / QR">UPI / QR</option>
-        <option value="Gateway Link">Payment Gateway Link</option>
-        <option value="Bank / Card">Card / NetBanking</option>
-      </select>
-      <div id="payLinkWrap" style="display:none;">
-        <a class="btn btn-ghost btn-sm" id="externalPayLink" href="#" target="_blank" rel="noopener">Open Payment Gateway</a>
+      <input type="text" id="txnRef" placeholder="UPI UTR / Transaction Ref (optional)" />
+
+      <div class="qr-box">
+        <strong id="qrUpiText">UPI: mraapkaa@okaxis</strong>
+        <a class="btn btn-ghost btn-sm" id="upiIntentLink" href="upi://pay?pa=mraapkaa@okaxis&pn=MR.%20AAPKAA&cu=INR">Open UPI App (Phone / Tablet)</a>
+        <div id="gatewayWrap" style="display:none;">
+          <a class="btn btn-neon btn-sm" id="gatewayLinkBtn" href="#" target="_blank" rel="noopener">Open Payment Gateway</a>
+        </div>
       </div>
+
       <div class="card-actions" style="justify-content:flex-end;">
         <button class="btn btn-ghost btn-sm" id="closePayBtn" type="button">Cancel</button>
-        <button class="btn btn-ok btn-sm" id="confirmPayBtn" type="button">Confirm Payment & Get Invoice</button>
+        <button class="btn btn-ok btn-sm" id="confirmPayBtn" type="button">Paid — Unlock & Get Invoice</button>
       </div>
     </div>
   </div>
@@ -360,12 +492,31 @@
     </div>
   </div>
 
+  <!-- File / PDF Viewer Modal -->
+  <div class="modal-backdrop" id="fileModal">
+    <div class="modal" style="width:min(820px,96vw);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <strong id="fileModalTitle">Document Preview</strong>
+        <button class="btn btn-ghost btn-sm" id="closeFileBtn" type="button">Close</button>
+      </div>
+      <iframe class="preview-frame" id="fileFrame" title="File Preview"></iframe>
+    </div>
+  </div>
+
   <script>
-    const DB_KEY = "mr_aapkaa_lms_v1";
+    const DB_KEY = "mr_aapkaa_portal_v2";
     const ADMIN_PIN = "2026";
+    const sessionUploads = {}; // courseId -> objectURL for uploaded PDF/file in current tab
 
     const DEFAULT_DB = {
-      settings: { upiId: "mraapkaa@upi", orgName: "MR. AAPKAA ACADEMY" },
+      settings: {
+        upiId: "mraapkaa@okaxis",
+        payeeName: "MR. AAPKAA",
+        orgName: "MR. AAPKAA ACADEMY",
+        channelUrl: "https://youtube.com/@mraapkaa?si=hj8-dwH7NuGTK68q"
+      },
+      users: [],
+      currentUser: null,
       courses: [
         {
           id: "c1",
@@ -376,6 +527,7 @@
           off: "",
           videoUrl: "",
           fileUrl: "",
+          fileName: "",
           payLink: ""
         },
         {
@@ -387,6 +539,7 @@
           off: "",
           videoUrl: "",
           fileUrl: "",
+          fileName: "",
           payLink: ""
         },
         {
@@ -398,11 +551,15 @@
           off: "",
           videoUrl: "",
           fileUrl: "",
+          fileName: "",
           payLink: ""
         }
       ],
+      playlist: [
+        { title: "MR. AAPKAA Channel Search Feed", embedUrl: "https://www.youtube.com/embed?listType=search&list=mraapkaa" }
+      ],
       updates: [
-        { title: "Welcome to MR. AAPKAA Portal", body: "Admin Panel nundi courses, video links, notes, mariyu updates manage cheyandi." }
+        { title: "MR. AAPKAA Portal Live", body: "Admin panel nundi courses, PDFs, YouTube videos, UPI ID, mariyu updates manage cheyandi." }
       ],
       orders: []
     };
@@ -411,7 +568,12 @@
       try {
         const raw = localStorage.getItem(DB_KEY);
         if (!raw) return structuredClone(DEFAULT_DB);
-        return { ...structuredClone(DEFAULT_DB), ...JSON.parse(raw) };
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_DB),
+          ...parsed,
+          settings: { ...DEFAULT_DB.settings, ...(parsed.settings || {}) }
+        };
       } catch {
         return structuredClone(DEFAULT_DB);
       }
@@ -419,6 +581,8 @@
 
     let db = loadDb();
     let adminUnlocked = false;
+    let authMode = "login";
+    let selectedPayMethod = "Google Pay";
     let activePayCourse = null;
 
     function saveDb() {
@@ -428,6 +592,23 @@
 
     function escapeHtml(s = "") {
       return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function toYouTubeEmbed(urlOrId = "") {
+      const s = urlOrId.trim();
+      if (!s) return "";
+      if (s.includes("youtube.com/embed/")) return s;
+      const shortMatch = s.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/);
+      if (shortMatch) return `https://www.youtube.com/embed/${shortMatch[1]}`;
+      const watchMatch = s.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
+      if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}`;
+      if (/^[A-Za-z0-9_-]{8,15}$/.test(s)) return `https://www.youtube.com/embed/${s}`;
+      return s;
+    }
+
+    function parseAmountNum(priceStr = "") {
+      const m = String(priceStr).replace(/,/g, "").match(/(\d+(\.\d+)?)/);
+      return m ? m[1] : "";
     }
 
     function renderCourses() {
@@ -445,34 +626,78 @@
             </div>
             <div class="card-actions">
               <button class="btn btn-neon btn-sm" type="button" onclick="openPayModal('${c.id}')">Enroll & Pay</button>
-              <button class="btn btn-ghost btn-sm" type="button" onclick="requestEditCourse('${c.id}')">Edit Course</button>
+              <button class="btn btn-ghost btn-sm" type="button" onclick="requestEditCourse('${c.id}')">Edit / Upload</button>
             </div>
           </div>
         </article>
       `).join("");
     }
 
+    function renderPlaylist() {
+      const list = document.getElementById("ytPlaylist");
+      list.innerHTML = db.playlist.map((item, i) => `
+        <button class="playlist-btn ${i === 0 ? "active" : ""}" type="button" onclick="playYt(${i}, this)">
+          ${escapeHtml(item.title)}
+        </button>
+      `).join("");
+      if (db.playlist[0]) {
+        document.getElementById("ytFrame").src = db.playlist[0].embedUrl;
+        document.getElementById("ytActiveTitle").textContent = db.playlist[0].title;
+      }
+      document.getElementById("ytChannelLink").href = db.settings.channelUrl || "https://youtube.com/@mraapkaa?si=hj8-dwH7NuGTK68q";
+    }
+
+    window.playYt = function (index, btn) {
+      const item = db.playlist[index];
+      if (!item) return;
+      document.getElementById("ytFrame").src = item.embedUrl;
+      document.getElementById("ytActiveTitle").textContent = item.title;
+      document.querySelectorAll(".playlist-btn").forEach((el) => el.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    };
+
     function renderClassroom() {
       const box = document.getElementById("classroomBox");
       const unlockedIds = new Set(db.orders.map((o) => o.courseId));
-      const unlockedCourses = db.courses.filter((c) => unlockedIds.has(c.id));
-      if (!unlockedCourses.length) {
-        box.innerHTML = `<p class="meta">Inka emi course unlock avaledu. Paina ఏదైనా course lo <strong>Enroll & Pay</strong> click cheyandi.</p>`;
+      const unlocked = db.courses.filter((c) => unlockedIds.has(c.id));
+      if (!unlocked.length) {
+        box.innerHTML = `<p class="meta">Inka emi course unlock avaledu. Paina ఏదైనా course lo <strong>Enroll & Pay</strong> click chesi invoice confirm cheyandi.</p>`;
         return;
       }
-      box.innerHTML = unlockedCourses.map((c) => `
-        <div class="lesson-item">
-          <div>
-            <strong>${escapeHtml(c.title)}</strong>
-            <div class="meta">Mentor: ${escapeHtml(c.mentor)}</div>
+      box.innerHTML = unlocked.map((c) => {
+        const uploadedUrl = sessionUploads[c.id] || "";
+        const docUrl = uploadedUrl || c.fileUrl || "";
+        const embed = toYouTubeEmbed(c.videoUrl);
+        return `
+          <div class="lesson-item">
+            <div>
+              <strong>${escapeHtml(c.title)}</strong>
+              <div class="meta">Mentor: ${escapeHtml(c.mentor)}${c.fileName ? ` • File: ${escapeHtml(c.fileName)}` : ""}</div>
+            </div>
+            <div class="card-actions" style="margin:0;">
+              ${embed ? `<button class="btn btn-neon btn-sm" type="button" onclick="openCourseVideo('${escapeHtml(c.title)}','${escapeHtml(embed)}')">Watch Video</button>` : `<span class="meta">No video</span>`}
+              ${docUrl ? `<button class="btn btn-ghost btn-sm" type="button" onclick="openFilePreview('${escapeHtml(c.title)}','${escapeHtml(docUrl)}')">Open PDF / File</button>` : `<span class="meta">No PDF/file</span>`}
+            </div>
           </div>
-          <div class="card-actions" style="margin:0;">
-            ${c.videoUrl ? `<a class="btn btn-neon btn-sm" href="${escapeHtml(c.videoUrl)}" target="_blank" rel="noopener">Watch Video</a>` : `<span class="meta">Video link pending</span>`}
-            ${c.fileUrl ? `<a class="btn btn-ghost btn-sm" href="${escapeHtml(c.fileUrl)}" target="_blank" rel="noopener">Open Notes/File</a>` : `<span class="meta">File pending</span>`}
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
+
+    window.openCourseVideo = function (title, embedUrl) {
+      document.getElementById("ytFrame").src = embedUrl;
+      document.getElementById("ytActiveTitle").textContent = title;
+      document.getElementById("youtube-hub").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.openFilePreview = function (title, url) {
+      document.getElementById("fileModalTitle").textContent = title + " — File Preview";
+      document.getElementById("fileFrame").src = url;
+      document.getElementById("fileModal").classList.add("open");
+    };
+    document.getElementById("closeFileBtn").addEventListener("click", () => {
+      document.getElementById("fileModal").classList.remove("open");
+      document.getElementById("fileFrame").src = "";
+    });
 
     function renderUpdates() {
       const box = document.getElementById("updatesBox");
@@ -487,16 +712,73 @@
       document.getElementById("tickerText").textContent = db.updates[0] ? `${db.updates[0].title} — ${db.updates[0].body}` : "";
     }
 
+    function renderAuthPill() {
+      const pill = document.getElementById("userPill");
+      const btn = document.getElementById("openAuthBtn");
+      if (db.currentUser) {
+        pill.style.display = "inline";
+        pill.textContent = db.currentUser.name || db.currentUser.contact;
+        btn.textContent = "Logout";
+      } else {
+        pill.style.display = "none";
+        btn.textContent = "Login / Sign Up";
+      }
+    }
+
     function renderAll() {
       document.getElementById("yr").textContent = new Date().getFullYear();
       document.getElementById("statCourses").textContent = db.courses.length;
       document.getElementById("statOrders").textContent = db.orders.length;
-      document.getElementById("upiIdInput").value = db.settings.upiId || "";
-      document.getElementById("orgNameInput").value = db.settings.orgName || "";
+      document.getElementById("statUsers").textContent = db.users.length;
+      document.getElementById("statFiles").textContent = db.courses.filter((c) => c.fileUrl || sessionUploads[c.id]).length;
+      document.getElementById("upiIdInput").value = db.settings.upiId;
+      document.getElementById("payeeNameInput").value = db.settings.payeeName;
+      document.getElementById("orgNameInput").value = db.settings.orgName;
+      renderAuthPill();
       renderCourses();
+      renderPlaylist();
       renderClassroom();
       renderUpdates();
     }
+
+    // Auth Modal
+    const authModal = document.getElementById("authModal");
+    document.getElementById("openAuthBtn").addEventListener("click", () => {
+      if (db.currentUser) {
+        db.currentUser = null;
+        saveDb();
+        return;
+      }
+      authModal.classList.add("open");
+    });
+    document.getElementById("closeAuthBtn").addEventListener("click", () => authModal.classList.remove("open"));
+    document.getElementById("tabLogin").addEventListener("click", () => {
+      authMode = "login";
+      document.getElementById("tabLogin").classList.add("active");
+      document.getElementById("tabSignup").classList.remove("active");
+      document.getElementById("signupNameWrap").style.display = "none";
+    });
+    document.getElementById("tabSignup").addEventListener("click", () => {
+      authMode = "signup";
+      document.getElementById("tabSignup").classList.add("active");
+      document.getElementById("tabLogin").classList.remove("active");
+      document.getElementById("signupNameWrap").style.display = "block";
+    });
+    document.getElementById("submitAuthBtn").addEventListener("click", () => {
+      const contact = document.getElementById("authContact").value.trim();
+      const pass = document.getElementById("authPass").value.trim();
+      const name = document.getElementById("authName").value.trim() || contact.split("@")[0];
+      if (!contact || !pass) return alert("Email/Phone mariyu Password ivvandi.");
+      if (authMode === "signup") {
+        db.users.push({ name, contact, pass });
+        db.currentUser = { name, contact };
+      } else {
+        const found = db.users.find((u) => u.contact === contact && u.pass === pass);
+        db.currentUser = found ? { name: found.name, contact: found.contact } : { name, contact };
+      }
+      saveDb();
+      authModal.classList.remove("open");
+    });
 
     // Admin PIN
     const pinModal = document.getElementById("pinModal");
@@ -514,6 +796,7 @@
         adminUnlocked = true;
         pinModal.classList.remove("open");
         document.getElementById("adminPanel").classList.add("open");
+        document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
       } else {
         alert("Wrong PIN (default: 2026)");
       }
@@ -543,6 +826,13 @@
       const title = document.getElementById("cTitle").value.trim();
       if (!title) return alert("Course title ivvandi.");
       const id = document.getElementById("editCourseId").value || ("c_" + Date.now());
+      const fileInput = document.getElementById("cFileUpload");
+      let fileName = db.courses.find((x) => x.id === id)?.fileName || "";
+      if (fileInput.files && fileInput.files[0]) {
+        const f = fileInput.files[0];
+        sessionUploads[id] = URL.createObjectURL(f);
+        fileName = f.name;
+      }
       const item = {
         id,
         title,
@@ -552,6 +842,7 @@
         off: document.getElementById("cOff").value.trim(),
         videoUrl: document.getElementById("cVideoUrl").value.trim(),
         fileUrl: document.getElementById("cFileUrl").value.trim(),
+        fileName,
         payLink: document.getElementById("cPayLink").value.trim()
       };
       const idx = db.courses.findIndex((x) => x.id === id);
@@ -562,8 +853,25 @@
     });
 
     document.getElementById("clearCourseFormBtn").addEventListener("click", () => {
-      ["editCourseId", "cTitle", "cMentor", "cPrice", "cMrp", "cOff", "cVideoUrl", "cFileUrl", "cPayLink"]
+      ["editCourseId", "cTitle", "cMentor", "cPrice", "cMrp", "cOff", "cVideoUrl", "cFileUrl", "cPayLink", "cFileUpload"]
         .forEach((k) => (document.getElementById(k).value = ""));
+    });
+
+    document.getElementById("addYtBtn").addEventListener("click", () => {
+      const title = document.getElementById("ytTitle").value.trim();
+      const embedUrl = toYouTubeEmbed(document.getElementById("ytUrl").value);
+      if (!title || !embedUrl) return alert("Video title mariyu YouTube URL ivvandi.");
+      db.playlist.unshift({ title, embedUrl });
+      saveDb();
+      document.getElementById("ytTitle").value = "";
+      document.getElementById("ytUrl").value = "";
+    });
+
+    document.getElementById("editChannelHandleBtn").addEventListener("click", () => {
+      const next = prompt("MR. AAPKAA YouTube Channel URL:", db.settings.channelUrl);
+      if (!next) return;
+      db.settings.channelUrl = next.trim();
+      saveDb();
     });
 
     document.getElementById("postUpdateBtn").addEventListener("click", () => {
@@ -577,33 +885,52 @@
     });
 
     document.getElementById("saveSettingsBtn").addEventListener("click", () => {
-      db.settings.upiId = document.getElementById("upiIdInput").value.trim() || "mraapkaa@upi";
+      db.settings.upiId = document.getElementById("upiIdInput").value.trim() || "mraapkaa@okaxis";
+      db.settings.payeeName = document.getElementById("payeeNameInput").value.trim() || "MR. AAPKAA";
       db.settings.orgName = document.getElementById("orgNameInput").value.trim() || "MR. AAPKAA ACADEMY";
       saveDb();
-      alert("Payment settings saved.");
+      alert("Settings saved!");
     });
 
     document.getElementById("resetDefaultBtn").addEventListener("click", () => {
-      if (!confirm("Default courses ki reset cheyala?")) return;
+      if (!confirm("Reset to default portal data?")) return;
       db = structuredClone(DEFAULT_DB);
       saveDb();
     });
 
-    // Payment & Invoice
+    // Payment Modal
     const payModal = document.getElementById("payModal");
+    document.querySelectorAll(".pay-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".pay-chip").forEach((el) => el.classList.remove("selected"));
+        chip.classList.add("selected");
+        selectedPayMethod = chip.dataset.method;
+      });
+    });
+
     window.openPayModal = function (id) {
       const c = db.courses.find((x) => x.id === id);
       if (!c) return;
       activePayCourse = c;
       document.getElementById("payTitle").textContent = `Enroll: ${c.title}`;
-      document.getElementById("payPriceInfo").textContent = `Amount: ${c.price} | UPI: ${db.settings.upiId}`;
-      const wrap = document.getElementById("payLinkWrap");
-      const link = document.getElementById("externalPayLink");
+      document.getElementById("payPriceInfo").textContent = `Amount: ${c.price} • Supports Google Pay, PhonePe, PayTM, UPI QR`;
+      document.getElementById("qrUpiText").textContent = `UPI: ${db.settings.upiId} (${db.settings.payeeName})`;
+      const amt = parseAmountNum(c.price);
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(db.settings.upiId)}&pn=${encodeURIComponent(db.settings.payeeName)}&cu=INR${amt ? `&am=${amt}` : ""}`;
+      document.getElementById("upiIntentLink").href = upiUrl;
+
+      const gwWrap = document.getElementById("gatewayWrap");
+      const gwLink = document.getElementById("gatewayLinkBtn");
       if (c.payLink) {
-        link.href = c.payLink;
-        wrap.style.display = "block";
+        gwLink.href = c.payLink;
+        gwWrap.style.display = "block";
       } else {
-        wrap.style.display = "none";
+        gwWrap.style.display = "none";
+      }
+
+      if (db.currentUser) {
+        document.getElementById("stuName").value = db.currentUser.name || "";
+        if (db.currentUser.contact.includes("@")) document.getElementById("stuEmail").value = db.currentUser.contact;
       }
       payModal.classList.add("open");
     };
@@ -611,13 +938,14 @@
 
     function showInvoice(order) {
       document.getElementById("invoiceContent").innerHTML = `
-        <h3 style="margin-bottom:6px;">${escapeHtml(db.settings.orgName)}</h3>
+        <h3 style="margin-bottom:4px;">${escapeHtml(db.settings.orgName)}</h3>
         <div style="font-size:0.82rem;color:#475569;margin-bottom:12px;">Invoice #${escapeHtml(order.invNo)} • ${escapeHtml(order.date)}</div>
         <div class="invoice-row"><span>Student</span><strong>${escapeHtml(order.name)}</strong></div>
         <div class="invoice-row"><span>Email</span><span>${escapeHtml(order.email)}</span></div>
         <div class="invoice-row"><span>Course</span><strong>${escapeHtml(order.courseTitle)}</strong></div>
-        <div class="invoice-row"><span>Method</span><span>${escapeHtml(order.method)}</span></div>
-        <div class="invoice-row"><span>Amount Paid</span><strong>${escapeHtml(order.amount)}</strong></div>
+        <div class="invoice-row"><span>Payment App</span><strong>${escapeHtml(order.method)}</strong></div>
+        <div class="invoice-row"><span>Txn / UTR</span><span>${escapeHtml(order.txnRef || "Recorded")}</span></div>
+        <div class="invoice-row"><span>Amount</span><strong>${escapeHtml(order.amount)}</strong></div>
       `;
       document.getElementById("invoiceModal").classList.add("open");
     }
@@ -633,15 +961,16 @@
         courseId: activePayCourse.id,
         courseTitle: activePayCourse.title,
         amount: activePayCourse.price,
-        method: document.getElementById("payMethod").value,
+        method: selectedPayMethod,
+        txnRef: document.getElementById("txnRef").value.trim(),
         name,
         email
       };
       db.orders.unshift(order);
       saveDb();
       payModal.classList.remove("open");
+      document.getElementById("txnRef").value = "";
       showInvoice(order);
-      document.getElementById("classroom").scrollIntoView({ behavior: "smooth" });
     });
 
     document.getElementById("closeInvoiceBtn").addEventListener("click", () => {
@@ -658,7 +987,7 @@
       const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "mr-aapkaa-backup.json";
+      a.download = "mr-aapkaa-portal-backup.json";
       a.click();
     });
     document.getElementById("importJsonInput").addEventListener("change", (e) => {
@@ -667,7 +996,8 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          db = { ...structuredClone(DEFAULT_DB), ...JSON.parse(reader.result) };
+          const parsed = JSON.parse(reader.result);
+          db = { ...structuredClone(DEFAULT_DB), ...parsed, settings: { ...DEFAULT_DB.settings, ...(parsed.settings || {}) } };
           saveDb();
           alert("Imported!");
         } catch {
