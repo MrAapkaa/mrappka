@@ -1056,7 +1056,28 @@
       reader.readAsText(file);
     });
 
-    renderAll();
-  </script>
+      renderAll();
+</script>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDeVx3JG4CLSo2vKuUHQt6wI4Vm68zr-2g",
+    authDomain: "mraapkaa-academy.firebaseapp.com",
+    projectId: "mraapkaa-academy",
+    storageBucket: "mraapkaa-academy.firebasestorage.app",
+    messagingSenderId: "178962188840",
+    appId: "1:178962188840:web:77dd8e595a15400649431d",
+    measurementId: "G-TQEJMBTBWP"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+
 </body>
 </html>
+
