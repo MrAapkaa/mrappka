@@ -1,400 +1,456 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="te">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mr.Aapkaa | Official Learning Portal</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>MR. AAPKAA — Exam Prep, Batches & Test Series</title>
   <style>
     :root {
-      --bg-body: #0b0d12;
-      --bg-surface: #141821;
-      --bg-card: #1a1f2c;
-      --gold: #f5b915;
-      --gold-dark: #d49b06;
-      --accent-blue: #3b82f6;
-      --green: #10b981;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #262d3d;
+      --bg: #070b18;
+      --surface: #0e162b;
+      --surface-2: #15213d;
+      --ink: #f8fafc;
+      --muted: #a5b4fc;
+      --cyan: #18d2ff;
+      --pink: #ff2e93;
+      --blue: #2563eb;
+      --border: rgba(24, 210, 255, 0.22);
+      --radius: 16px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-    body { background: var(--bg-body); color: var(--text-main); padding-bottom: 75px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
 
-    /* Top App Header */
-    .app-header {
-      background: rgba(20, 24, 33, 0.95);
-      backdrop-filter: blur(10px);
+    .container { width: min(1200px, 92%); margin: 0 auto; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7, 11, 24, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 0.85rem 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
     }
-    .brand-wrap { display: flex; align-items: center; gap: 10px; }
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      background: linear-gradient(135deg, var(--gold), #b47b00);
-      color: #000;
-      font-weight: 800;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
+    .nav-wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; min-height: 70px;
     }
-    .brand-name { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.3px; }
-    .brand-name span { color: var(--gold); }
-    .header-actions { display: flex; gap: 10px; align-items: center; }
-    .btn-admin-top {
-      background: rgba(245, 185, 21, 0.12);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 0.42rem 0.9rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-    .btn-admin-top:hover { background: var(--gold); color: #000; }
-
-    /* Container */
-    .container { max-width: 1180px; margin: 0 auto; padding: 1.2rem 4%; }
-
-    /* Parmar-Style Hero Banner Slider */
-    .banner-slider {
-      background: linear-gradient(135deg, #1f1904 0%, #141821 60%, #0f172a 100%);
-      border: 1px solid rgba(245, 185, 21, 0.35);
-      border-radius: 16px;
-      padding: 1.8rem;
-      margin-bottom: 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .banner-tag {
-      background: var(--gold);
-      color: #000;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 20px;
-      display: inline-block;
-      margin-bottom: 0.6rem;
-      text-transform: uppercase;
-    }
-    .banner-slider h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin-bottom: 0.5rem; }
-    .banner-slider h1 span { color: var(--gold); }
-    .banner-slider p { color: var(--text-muted); font-size: 0.9rem; max-width: 580px; margin-bottom: 1rem; }
-    .banner-cta {
-      background: var(--gold);
-      color: #000;
-      border: none;
-      padding: 0.65rem 1.4rem;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .banner-stats {
-      display: flex;
-      gap: 1rem;
-      background: rgba(0,0,0,0.4);
-      padding: 1rem 1.3rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-    .stat-box { text-align: center; padding: 0 0.6rem; }
-    .stat-box h3 { color: var(--gold); font-size: 1.3rem; font-weight: 800; }
-    .stat-box span { font-size: 0.75rem; color: var(--text-muted); }
-
-    /* Parmar App Quick-Action Grid (6 Tiles) */
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 0.85rem;
-      margin-bottom: 2rem;
-    }
-    .quick-tile {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem 0.5rem;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .quick-tile:hover, .quick-tile.active {
-      border-color: var(--gold);
-      background: rgba(245, 185, 21, 0.08);
-      transform: translateY(-2px);
-    }
-    .tile-icon {
-      width: 44px;
-      height: 44px;
-      margin: 0 auto 0.5rem;
-      border-radius: 12px;
-      background: rgba(245, 185, 21, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-    }
-    .quick-tile span { font-size: 0.8rem; font-weight: 600; display: block; color: var(--text-main); }
-
-    /* Section Headings */
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
-    }
-    .sec-head h2 { font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .sec-head h2::before {
-      content: "";
-      width: 4px;
-      height: 20px;
-      background: var(--gold);
-      border-radius: 4px;
-      display: inline-block;
-    }
-
-    /* Filter Pills */
-    .pills { display: flex; gap: 0.5rem; margin-bottom: 1.2rem; overflow-x: auto; padding-bottom: 4px; }
-    .pill {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 0.4rem 1rem;
-      border-radius: 20px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink); font-weight: 900; letter-spacing: 0.02em;
       white-space: nowrap;
     }
-    .pill.active { background: var(--gold); color: #000; border-color: var(--gold); }
+    .brand img {
+      width: 44px; height: 44px; border-radius: 12px; object-fit: cover;
+      border: 1.5px solid var(--cyan); background: #fff;
+    }
+    .brand-fallback {
+      width: 44px; height: 44px; border-radius: 12px; display: none; place-items: center;
+      background: linear-gradient(135deg, var(--cyan), var(--pink)); color: #070b18; font-weight: 900;
+    }
+    nav {
+      display: flex; align-items: center; gap: 14px;
+      overflow-x: auto; scrollbar-width: none; padding: 6px 0;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a {
+      text-decoration: none; color: #cbd5e1; font-size: 0.88rem; font-weight: 600;
+      white-space: nowrap;
+    }
+    nav a:hover { color: var(--cyan); }
 
-    /* Parmar-Style Batch Cards */
-    .batch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem; }
-    .batch-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: 0.2s;
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 11px; border: 1px solid var(--border);
+      font-weight: 700; font-size: 0.88rem; cursor: pointer; text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .batch-card:hover { border-color: var(--gold); transform: translateY(-3px); }
-    .batch-thumb {
-      background: linear-gradient(135deg, #272006, #131722);
-      padding: 1.1rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      min-height: 95px;
+    .btn:hover { transform: translateY(-1px); }
+    .btn-neon {
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+      color: #070b18; border: none;
     }
-    .batch-cat {
-      background: rgba(245, 185, 21, 0.2);
-      color: var(--gold);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-    .batch-validity {
-      background: rgba(255,255,255,0.08);
-      color: #cbd5e1;
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-    .batch-body { padding: 1.1rem; flex: 1; display: flex; flex-direction: column; }
-    .batch-body h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 0.45rem; }
-    .batch-features {
-      list-style: none;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-      flex: 1;
-    }
-    .batch-features li { margin-bottom: 4px; }
-    .batch-features li::before { content: "✓ "; color: var(--gold); font-weight: 700; }
+    .btn-ghost { background: var(--surface-2); color: var(--ink); }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
 
-    .batch-price-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.7rem 0;
-      border-top: 1px solid var(--border);
-      margin-bottom: 0.7rem;
+    /* Hero */
+    .hero { padding: 34px 0 22px; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; }
+    .hero-banner {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255, 46, 147, 0.28), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(24, 210, 255, 0.25), transparent 50%),
+        linear-gradient(135deg, #0b132b, #172554);
+      border: 1px solid var(--border); border-radius: 22px; padding: 34px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: center; gap: 14px;
     }
-    .price-now { font-size: 1.25rem; font-weight: 800; color: #fff; }
-    .price-now.free { color: var(--green); }
-    .price-old { font-size: 0.82rem; color: var(--text-muted); text-decoration: line-through; margin-left: 6px; }
-    .discount-tag { background: rgba(16, 185, 129, 0.15); color: var(--green); font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 5px; }
+    .pill {
+      display: inline-flex; width: fit-content; padding: 5px 12px; border-radius: 999px;
+      background: rgba(24, 210, 255, 0.15); border: 1px solid rgba(24, 210, 255, 0.4);
+      color: var(--cyan); font-size: 0.8rem; font-weight: 800;
+    }
+    .hero-banner h1 { font-size: clamp(1.85rem, 3.8vw, 2.8rem); line-height: 1.12; }
+    .hero-banner h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-banner p { color: #cbd5e1; max-width: 560px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 
-    .batch-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6
-    <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mr.Aapkaa | Official Learning Portal</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #090b10;
-      --bg-sidebar: #0e1118;
-      --bg-card: #131722;
-      --cyan: #00d4ff;
-      --pink: #ff2a85;
-      --gradient: linear-gradient(135deg, #00d4ff 0%, #ff2a85 100%);
-      --text-main: #ffffff;
-      --text-muted: #94a3b8;
-      --border: #1e2536;
-      --green: #22c55e;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
-    body { background: var(--bg-dark); color: var(--text-main); display: flex; min-height: 100vh; }
-
-    /* Sidebar */
-    .sidebar {
-      width: 250px;
-      background: var(--bg-sidebar);
-      border-right: 1px solid var(--border);
-      padding: 1.5rem 1rem;
-      display: flex;
-      flex-direction: column;
-      position: fixed;
-      height: 100vh;
-      z-index: 100;
-    }
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 2rem;
-      padding: 0.4rem;
-    }
-    .brand-logo {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--cyan);
-      box-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
-      background: #fff;
-    }
-    .brand-name { font-size: 1.3rem; font-weight: 800; letter-spacing: 0.5px; }
-    .brand-name .c1 { color: var(--cyan); }
-    .brand-name .c2 { color: var(--pink); }
-
-    .nav-item {
-      padding: 0.8rem 1rem;
-      border-radius: 10px;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 500;
-      margin-bottom: 0.4rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: 0.2s;
-    }
-    .nav-item:hover, .nav-item.active {
-      background: rgba(0, 212, 255, 0.12);
-      color: var(--cyan);
-      font-weight: 600;
-    }
-    .admin-btn-side {
-      margin-top: auto;
-      background: transparent;
-      border: 1px solid var(--pink);
-      color: var(--pink);
-      padding: 0.65rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-    .admin-btn-side:hover { background: var(--pink); color: #fff; }
-
-    /* Mobile Header */
-    .mobile-header {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg-sidebar);
-      padding: 0.8rem 4%;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 120;
-    }
-
-    /* Main Content */
-    .main { margin-left: 250px; flex: 1; padding: 1.5rem 4% 5rem; max-width: 1320px; width: 100%; }
-
-    .announcement {
-      background: linear-gradient(90deg, rgba(0,212,255,0.15), rgba(255,42,133,0.15));
-      border: 1px solid rgba(0,212,255,0.35);
-      padding: 0.65rem 1rem;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      color: #fff;
-      margin-bottom: 1.5rem;
-    }
-
-    /* Hero Banner */
-    .hero-box {
-      background: radial-gradient(circle at top right, rgba(255,42,133,0.18), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(0,212,255,0.18), transparent 45%),
-                  var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      margin-bottom: 2.2rem;
-      display: flex;
-      align-items: center;
-      gap: 1.8rem;
-      flex-wrap: wrap;
+    .hero-side {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px;
+      align-items: center; text-align: center;
     }
     .hero-logo {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--cyan);
-      box-shadow: 0 0 24px rgba(0, 212, 255, 0.35), 0 0 24px rgba(255, 42, 133, 0.25);
-      background: #fff;
-      flex-shrink: 0;
+      width: 118px; height: 118px; border-radius: 20px; object-fit: contain;
+      background: #fff; padding: 6px; border: 2px solid var(--cyan);
     }
-    .hero-text h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.4rem; }
-    .hero-text h1 .c1 { color: var(--cyan); }
-    .hero-text h1 .c2 { color: var(--pink); }
-    .hero-text p { color: var(--text-muted); font-size: 0.95rem; max-width: 650px; }
+    .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+    .stat-box { background: var(--surface-2); border-radius: 12px; padding: 12px; }
+    .stat-box strong { display: block; color: var(--cyan); font-size: 1.15rem; }
+    .stat-box span { font-size: 0.78rem; color: #cbd5e1; }
 
-    /* Section Headings */
-    .sec-title {
-      font-size: 1.3rem;
-      margin-bottom: 1rem;
-      border-left: 4px solid var(--cyan);
-      padding-left: 10px;
-      font-weight: 700;
+    section { padding: 36px 0; }
+    .sec-head { margin-bottom: 16px; }
+    .sec-head h2 { font-size: 1.48rem; }
+    .sec-head p { color: #94a3b8; font-size: 0.92rem; }
+
+    /* Popular Features */
+    .features-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .feat-chip {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 15px; text-align: center; font-weight: 700; font-size: 0.9rem;
     }
 
-    /* Video Theatre */
-    .theatre { display: grid; grid-template-columns: 2fr 1fr; gap: 1.2rem; margin-bottom: 2.5rem; }
-    
+    /* Courses */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .course-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .course-thumb {
+      height: 128px; padding: 18px; font-weight: 900; font-size: 1.12rem; color: #fff;
+      display: flex; align-items: flex-end;
+      background: linear-gradient(135deg, #0369a1, #2563eb);
+    }
+    .course-card:nth-child(2) .course-thumb { background: linear-gradient(135deg, #0f766e, #0891b2); }
+    .course-card:nth-child(3) .course-thumb { background: linear-gradient(135deg, #9d174d, #4f46e5); }
+    .course-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .meta { font-size: 0.84rem; color: #94a3b8; }
+
+    .price-box {
+      margin-top: auto; padding-top: 10px; border-top: 1px dashed rgba(255, 255, 255, 0.14);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .price-values { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .price { font-size: 1.25rem; font-weight: 900; color: var(--cyan); }
+    .strike { text-decoration: line-through; color: #94a3b8; font-size: 0.88rem; }
+    .off {
+      background: rgba(255, 46, 147, 0.18); color: #ff79b8; border: 1px solid rgba(255, 46, 147, 0.45);
+      font-size: 0.75rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    }
+    .card-actions { display: flex; gap: 8px; width: 100%; margin-top: 6px; }
+
+    /* Grids */
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .mini-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+      padding: 18px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .mini-card p { font-size: 0.88rem; color: #94a3b8; flex: 1; }
+
+    /* Mentors */
+    .mentors { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .mentor {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+      padding: 16px; text-align: center;
+    }
+    .avatar {
+      width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 10px;
+      display: grid; place-items: center; font-weight: 900; color: #070b18;
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+    }
+
+    /* Reviews & FAQ */
+    .review {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+      padding: 18px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .stars { color: var(--cyan); font-weight: 800; }
+    .faq-list { display: grid; gap: 10px; max-width: 840px; }
+    details {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 18px;
+    }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { margin-top: 8px; color: #cbd5e1; font-size: 0.92rem; }
+
+    /* Footer */
+    footer {
+      background: #050812; border-top: 1px solid var(--border);
+      padding: 40px 0 24px; margin-top: 32px; color: #cbd5e1;
+    }
+    .foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+    footer h4 { color: #fff; margin-bottom: 10px; }
+    footer a { display: block; color: #94a3b8; text-decoration: none; font-size: 0.88rem; margin-bottom: 6px; }
+    .foot-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 24px; padding-top: 16px;
+      text-align: center; font-size: 0.84rem; color: #64748b;
+    }
+
+    /* Modal for Editing Price */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+      display: none; place-items: center; z-index: 200; padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: min(420px, 100%); background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px; box-shadow: var(--shadow); display: grid; gap: 12px;
+    }
+    .modal input {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--ink); font: inherit;
+    }
+
+    /* Floating Help Chat */
+    .chat-fab {
+      position: fixed; right: 20px; bottom: 20px; z-index: 120;
+      background: linear-gradient(135deg, var(--cyan), var(--pink)); color: #070b18;
+      border: none; border-radius: 999px; padding: 12px 18px; font-weight: 900; cursor: pointer;
+    }
+    .chat-panel {
+      position: fixed; right: 20px; bottom: 74px; z-index: 120;
+      width: min(320px, 90vw); background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; box-shadow: var(--shadow); display: none;
+    }
+    .chat-panel.open { display: block; }
+
+    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#">
+        <img id="navLogo" src="logo.png" alt="MR. AAPKAA Logo" onerror="this.style.display='none';document.getElementById('navFallback').style.display='grid';" />
+        <span class="brand-fallback" id="navFallback">MA</span>
+        <span>MR. AAPKAA</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#courses">Courses</a>
+        <a href="#tests">Test Series</a>
+        <a href="#free">Free Content</a>
+        <a href="#mentors">Mentors</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+      <a class="btn btn-neon btn-sm" href="#courses">Login Now</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-grid">
+        <div class="hero-banner">
+          <span class="pill">MR. AAPKAA ACADEMY • SSC & RAILWAY</span>
+          <h1>Power Up Your Prep With <span>MR. AAPKAA</span></h1>
+          <p>Structured batches, mind maps, daily quizzes, mariyu PYQ sets — anni okate platform lo.</p>
+          <div class="hero-actions">
+            <a class="btn btn-neon" href="#courses">Explore Courses</a>
+            <a class="btn btn-ghost" href="#free">Free Content</a>
+          </div>
+        </div>
+        <aside class="hero-side">
+          <img class="hero-logo" src="logo.png" alt="MR. AAPKAA Brand Logo" onerror="this.style.display='none';" />
+          <strong>MR. AAPKAA Study Hub</strong>
+          <div class="stat-row">
+            <div class="stat-box"><strong>Mind Maps</strong><span>Quick Recall</span></div>
+            <div class="stat-box"><strong>Live Tests</strong><span>Exam Mode</span></div>
+            <div class="stat-box"><strong>Bullet PDF</strong><span>Revision</span></div>
+            <div class="stat-box"><strong>PYQs</strong><span>Shift Packs</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="sec-head">
+        <h2>Popular Features</h2>
+        <p>Fast revision kosam core study tools.</p>
+      </div>
+      <div class="features-strip">
+        <div class="feat-chip">Mind Maps</div>
+        <div class="feat-chip">Report Card</div>
+        <div class="feat-chip">Revision Batch</div>
+        <div class="feat-chip">Study Material</div>
+        <div class="feat-chip">Bullet PDF</div>
+        <div class="feat-chip">Practice Series</div>
+      </div>
+    </section>
+
+    <section id="courses" class="container">
+      <div class="sec-head">
+        <h2>Top Selling Courses</h2>
+        <p>Price ni "Edit Price" button click chesi eppudaina add/update chesukovachu.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="course-card" data-id="c1" data-price="₹--" data-mrp="" data-off="">
+          <div class="course-thumb">GK & GS Foundation Batch</div>
+          <div class="course-body">
+            <h3>GK & GS Foundation Batch</h3>
+            <div class="meta">Mentor: Expert Faculty • Bilingual</div>
+            <div class="price-box">
+              <div class="price-values">
+                <span class="price">₹--</span>
+                <span class="strike"></span>
+                <span class="off" style="display:none;"></span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-neon btn-sm enroll-btn" type="button">Enroll Now</button>
+              <button class="btn btn-ghost btn-sm edit-price-btn" type="button">Edit Price</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="course-card" data-id="c2" data-price="₹--" data-mrp="" data-off="">
+          <div class="course-thumb">VOD Combo Batch</div>
+          <div class="course-body">
+            <h3>Foundation VOD Combo Batch</h3>
+            <div class="meta">Mentor: Expert Faculty • Recorded</div>
+            <div class="price-box">
+              <div class="price-values">
+                <span class="price">₹--</span>
+                <span class="strike"></span>
+                <span class="off" style="display:none;"></span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-neon btn-sm enroll-btn" type="button">Enroll Now</button>
+              <button class="btn btn-ghost btn-sm edit-price-btn" type="button">Edit Price</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="course-card" data-id="c3" data-price="₹--" data-mrp="" data-off="">
+          <div class="course-thumb">Maths Foundation Batch</div>
+          <div class="course-body">
+            <h3>Maths Foundation (Arith + Adv)</h3>
+            <div class="meta">Mentor: Expert Faculty • Sheets</div>
+            <div class="price-box">
+              <div class="price-values">
+                <span class="price">₹--</span>
+                <span class="strike"></span>
+                <span class="off" style="display:none;"></span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-neon btn-sm enroll-btn" type="button">Enroll Now</button>
+              <button class="btn btn-ghost btn-sm edit-price-btn" type="button">Edit Price</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="courseMsg" style="margin-top:12px;color:var(--cyan);font-weight:700;"></p>
+    </section>
+
+    <section id="tests" class="container">
+      <div class="sec-head">
+        <h2>Our Test Series</h2>
+        <p>Real exam environment lo practice cheyandi.</p>
+      </div>
+      <div class="grid-4">
+        <div class="mini-card"><strong>Live Test</strong><p>Test yourself in real time.</p><a class="btn btn-ghost btn-sm" href="#courses">View</a></div>
+        <div class="mini-card"><strong>Daily Quiz</strong><p>Build consistency with daily practice.</p><a class="btn btn-ghost btn-sm" href="#courses">View</a></div>
+        <div class="mini-card"><strong>Mock Test</strong><p>Full-length exam environment.</p><a class="btn btn-ghost btn-sm" href="#courses">View</a></div>
+        <div class="mini-card"><strong>Calculation</strong><p>Speed & accuracy booster.</p><a class="btn btn-ghost btn-sm" href="#courses">View</a></div>
+      </div>
+    </section>
+
+    <section id="free" class="container">
+      <div class="sec-head">
+        <h2>Start Learning With Free Content</h2>
+        <p>PYQs, current affairs, mariyu revision packs.</p>
+      </div>
+      <div class="grid-4">
+        <div class="mini-card"><strong>RRB NTPC, ALP & JE</strong><p>Topic sheets & PYQs.</p><a class="btn btn-neon btn-sm" href="#faq">View Now</a></div>
+        <div class="mini-card"><strong>SSC CGL / CHSL / GD</strong><p>Shift practice sets.</p><a class="btn btn-neon btn-sm" href="#faq">View Now</a></div>
+        <div class="mini-card"><strong>Current Affairs</strong><p>Monthly digests & MCQs.</p><a class="btn btn-neon btn-sm" href="#faq">View Now</a></div>
+        <div class="mini-card"><strong>Bullet PDFs</strong><p>Last-minute revision notes.</p><a class="btn btn-neon btn-sm" href="#faq">View Now</a></div>
+      </div>
+    </section>
+
+    <section id="mentors" class="container">
+      <div class="sec-head">
+        <h2>Our Educators</h2>
+        <p>Subject-wise guidance team.</p>
+      </div>
+      <div class="mentors">
+        <div class="mentor"><div class="avatar">GS</div><strong>GS Mentor</strong></div>
+        <div class="mentor"><div class="avatar">MT</div><strong>Maths Mentor</strong></div>
+        <div class="mentor"><div class="avatar">EN</div><strong>English Mentor</strong></div>
+        <div class="mentor"><div class="avatar">RS</div><strong>Reasoning Mentor</strong></div>
+        <div class="mentor"><div class="avatar">CA</div><strong>Current Affairs</strong></div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="sec-head">
+        <h2>Trusted By Aspirants</h2>
+        <p>Verified student reviews.</p>
+      </div>
+      <div class="grid-3">
+        <div class="review"><div class="stars">★★★★★</div><p>"Mind maps valla revision super fast ga avutondi."</p><strong>— Aspirant 1</strong></div>
+        <div class="review"><div class="stars">★★★★★</div><p>"Clear concepts and exam-focused practice."</p><strong>— Aspirant 2</strong></div>
+        <div class="review"><div class="stars">★★★★★</div><p>"Daily quiz consistency chala help chesindi."</p><strong>— Aspirant 3</strong></div>
+      </div>
+    </section>
+
+    <section id="faq" class="container">
+      <div class="sec-head">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Classes ఏ language lo untayi?</summary>
+          <p>Bilingual / regional explanation notes tho batches plan chesukovachu.</p>
+        </details>
+        <details>
+          <summary>Laptop/PC lo open cheyocha?</summary>
+          <p>Yes, desktop browser mariyu mobile screens renditlo responsive ga untundi.</p>
+        </details>
+        <details>
+          <summary>Batch validity eppati nundi start avutundi?</summary>
+          <p>Enroll/purchase chesina roju nundi validity apply avutundi.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-grid">
+      <div>
+        <h4>MR. AAPKAA</h4>
+        <p style="font-size:0.88rem;color:#94a3b8;">Exam prep portal single-file template.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#courses">Courses</a>
+        <a href="#tests">Test Series</a>
+        <a href="#free">Free Content</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="#faq">Terms & Conditions</a>
+        <a href="#faq">Privacy Policy</a>
+      </div>
+    </div>
+    <div c
